@@ -1,161 +1,790 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
+<!--
+  Fitz Wu · 个人主页 | 单文件，无需安装依赖或构建
+  修改文案请搜索 const text=，每行依次是简体、繁体和英文。
+  项目及仓库名在 const work=，工作和教育经历在 const historyItems=。
+  切换语言分别使用 ?lang=zh-CN、?lang=zh-HK 或 ?lang=en，也能加上 #projects 等锚点。
+  修改联系信息请搜索 mailto:、github.com/WuKe29 和 linkedin.com。
+  更改像素画请看 paintSky、rider、cover 和 paintAbout 函数。
+-->
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fitz Wu — AI Application &amp; Agent Engineering</title>
-<meta name="description" content="Fitz Wu (WU Ke) — MSc AI &amp; Business Analytics graduate building LLM agents, evaluation harnesses and applied AI systems.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101332">
+<meta name="description" content="吴珂 Fitz Wu，做 AI 应用，研究数据，也骑公路车。项目、经历和骑行故事。">
+<title>Fitz Wu 吴珂 | AI 应用与数据分析</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffa177' d='M7 0h2v4h5v2h2v7h-2v2H2v-2H0V6h2V4h5z'/%3E%3Cpath fill='%23111837' d='M3 7h10v5H3z'/%3E%3Cpath fill='white' d='M5 8h1v3H5zm5 0h1v3h-1z'/%3E%3C/svg%3E">
 <style>
-  :root{--bg:#0b0f16;--card:#131a24;--line:#22303f;--ink:#e8eef6;--muted:#93a4b8;--accent:#4da3ff;--accent2:#38e0a8}
-  *{box-sizing:border-box}html,body{margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-  .wrap{max-width:980px;margin:0 auto;padding:56px 24px 80px}
-  header{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:22px}
-  h1{font-size:34px;margin:0;letter-spacing:-.5px}
-  h1 span{font-size:15px;color:var(--muted);font-weight:500;margin-left:8px;letter-spacing:0}
-  .tag{color:var(--muted);font-size:15px;margin-top:6px}
-  .links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
-  .links a{color:var(--muted)}.links a:hover{color:var(--accent)}
-  section{margin-top:48px}
-  h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--muted);margin:0 0 18px;font-weight:600}
-  p{margin:0 0 14px;color:#c7d3e1}
-  .proj{display:grid;gap:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;transition:border-color .15s ease,transform .15s ease}
-  .card:hover{border-color:#35506b;transform:translateY(-1px)}
-  .card h3{margin:0 0 4px;font-size:17px}
-  .card .meta{font-size:12.5px;color:var(--muted);letter-spacing:.3px;margin-bottom:10px}
-  .card ul{margin:8px 0 0;padding-left:18px;color:#c7d3e1;font-size:14.5px}
-  .card li{margin-bottom:5px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .chip{font-size:12.5px;color:#cfe0f2;background:#1a2534;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media (max-width:720px){.two{grid-template-columns:1fr}}
-  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
-  .hl{color:var(--accent2)}
+/* Colours and type */
+:root{color-scheme:dark;--ink:#faf8ff;--paper:#0b1025;--dim:#b8bfd9;--coral:#ffb087;--rule:#ffffff26;--width:min(85%,1190px);--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;font-family:'Avenir Next',Avenir,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;color:var(--ink);background:var(--paper);scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+:lang(zh-HK){font-family:'Avenir Next',Avenir,'Segoe UI','PingFang HK','Microsoft JhengHei','Noto Sans CJK TC',sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,figure,dialog{margin:0}
+a,button{cursor:pointer;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;border:0;padding:0;background:none}
+a,button,svg{flex-shrink:0}
+svg{display:block}
+a:focus-visible,button:focus-visible{outline:3px solid #ffcf98;outline-offset:5px}
+::selection{color:#141831;background:#ffd5ab}
+[hidden]{display:none!important}
+.wrap{width:var(--width);margin-inline:auto}
+.row{display:flex;align-items:center;gap:12px}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+#home{isolation:isolate;position:relative;height:100vh;height:100svh;min-height:680px;max-height:1240px;overflow:hidden;background:linear-gradient(#111848,#49387b 44%,#df8889 67%,#101437 88%,#0b1025)}
+#scene,.shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#scene{z-index:-3;image-rendering:pixelated}
+.shade{z-index:-2;background:linear-gradient(90deg,rgba(8,11,39,.61),rgba(13,13,50,.38) 35%,transparent 68%),linear-gradient(#0a103d50,transparent 22%,transparent 87%,var(--paper) 100%)}
+header{position:absolute;top:0;left:0;right:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;position:relative;height:100px}
+.brand{gap:11px;font-size:21px;font-weight:750;letter-spacing:-.8px}
+.brand svg{width:40px;height:auto;filter:drop-shadow(0 3px #251e49)}
+nav{display:flex;align-items:center;gap:clamp(22px,3vw,48px);font-size:15px;font-weight:550;position:absolute;left:50%;transform:translateX(-50%)}
+nav a{padding:12px 0;position:relative}
+nav a:after{content:'';position:absolute;bottom:1px;left:50%;width:5px;height:5px;transform:translateX(-50%);background:transparent}
+nav a:hover,nav a:focus-visible,.links a:hover,.minor:hover{color:var(--coral)}
+nav a:first-child:after{background:var(--coral)}
+.tools{gap:20px}
+.lang{gap:4px;font-weight:600;font-size:14px}
+.lang button{min-width:34px;height:34px;padding-inline:6px;color:#d8dbf5;position:relative}
+.lang button[aria-pressed=true]{background:#ffffff19;color:#fff;border-radius:6px;box-shadow:inset 0 0 0 1px #ffffff2b}
+.lang button:hover{color:var(--coral)}
+.ctrl{display:grid;place-items:center;min-width:36px;min-height:38px}
+.ctrl:hover{color:var(--coral)}
+#mode{position:relative}
+#mode:before{content:"";position:absolute;left:-10px;background:#ffffff40;width:1px;height:18px}
+#menu{display:none}
+.intro{top:45%;position:relative;transform:translateY(-50%);pointer-events:none}
+.intro>*{pointer-events:auto;width:fit-content}
+.salute{gap:13px;margin-bottom:22px;font-size:clamp(19px,1.68vw,26px);font-weight:560;letter-spacing:.03em;color:#fff8ed}
+.spark{display:inline-block;width:18px;height:18px;background:var(--coral);clip-path:polygon(40% 0,60% 0,60% 22%,78% 22%,78% 40%,100% 40%,100% 60%,78% 60%,78% 78%,60% 78%,60% 100%,40% 100%,40% 78%,22% 78%,22% 60%,0 60%,0 40%,22% 40%,22% 22%,40% 22%)}
+h1{color:#fffaf0;line-height:1;font-size:clamp(80px,10vw,152px);letter-spacing:-.08em}
+#word{width:clamp(392px,min(45vw,74vh),672px);height:auto;filter:drop-shadow(0 5px 0 #41316f) drop-shadow(0 7px 0 #221b4999)}
+#word svg{width:100%;height:auto;overflow:visible}
+.bio{font-size:clamp(17px,1.55vw,24px);font-weight:500;line-height:1.6;letter-spacing:.025em;margin-top:30px;max-width:48%;text-shadow:0 2px 8px #141032b0}
+.bio:lang(en){letter-spacing:0;font-size:clamp(17px,1.47vw,22px);max-width:min(46%,550px)}
+.actions{margin-top:34px;gap:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:51px;padding:0 26px;background:#221e4aa8;border:1px solid #f8f6ff88;border-radius:9px;font-size:16px;font-weight:650;transition:transform .16s,background .16s}
+.btn:hover{transform:translateY(-3px);background:#3a345e}
+.btn:active{transform:translateY(1px)}
+.btn.hot{background:var(--coral);border-color:var(--coral);color:#1a1730;box-shadow:0 4px #a65253}
+.btn.hot:hover{background:#ffcb9e}
+.btn.hot .icon{stroke-width:2.3;width:18px}
+.bottom{position:absolute;left:0;right:0;bottom:clamp(20px,3.2svh,44px);justify-content:space-between;font-weight:500;font-size:14px;color:#e9e8fb;gap:8px}
+.location{gap:9px;letter-spacing:.02em}
+.location .icon{color:var(--coral);width:17px}
+time{font-family:var(--mono);font-size:13px;color:#ced2ed;font-variant-numeric:tabular-nums}
+.location time{border-left:1px solid #aebfe670;padding-left:15px;margin-left:5px;line-height:1}
+.scroll{position:absolute;left:50%;transform:translateX(-50%);padding:8px}
+.scroll svg{width:22px}
+.scroll:hover{color:var(--coral)}
+#pause{border-radius:50%;border:1px solid #ffffff55;background:#0c10365c;width:38px;height:38px}
+#pause svg{width:16px;height:16px}
+/* Work and journal */
+.content{padding-top:110px}
+.content h2,footer h2{font-size:clamp(32px,3.6vw,50px);line-height:1.2;letter-spacing:-.035em;font-weight:700}
+.content h2{display:flex;align-items:center;gap:16px;margin-bottom:42px}
+.content h2:before{content:'';width:.45em;height:.45em;background:var(--coral);box-shadow:inset -.11em -.11em #e17566}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:52px 34px}
+.card{text-align:left;min-width:0;position:relative;display:flex;flex-direction:column}
+.art{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:2.35;object-fit:cover;border-radius:14px}
+.titleLine{display:flex;width:100%;gap:16px;align-items:center;justify-content:space-between;margin:21px 0 10px;font-size:clamp(21px,2.12vw,31px);letter-spacing:-.028em;font-weight:680;line-height:1.3}
+.titleLine .icon{height:24px;width:24px;transition:transform .2s;color:var(--coral)}
+.card:hover .icon{transform:translate(3px,-3px)}
+.card:hover .titleLine{color:var(--coral)}
+.copy,p.story{font-size:17px;color:var(--dim);line-height:1.83}
+.tags{display:flex;flex-wrap:wrap;column-gap:14px;row-gap:7px;color:#c7c7ef;font-size:14px;margin-top:15px}
+.tags span{padding:5px 0 0;border-top:1px solid #636f99}
+.split{display:grid;grid-template-columns:28% 1fr;gap:5%;align-items:start}
+#experience{border-top:1px solid var(--rule);margin-top:110px;padding-top:85px}
+.job{display:grid;grid-template-columns:1fr auto;place-items:baseline start;gap:9px 22px;padding:0 0 33px}
+.job+.job{border-top:1px solid var(--rule);padding-top:33px}
+.job time{font-size:14px;white-space:nowrap;letter-spacing:-.03em;color:var(--coral)}
+.job h3{font-size:23px;line-height:1.45;letter-spacing:-.02em}
+.job b,.job p{grid-column:1/-1}
+.job b{font-weight:550;font-size:17px;color:#e0e4ff}
+.about{position:relative;isolation:isolate;padding:68px 6% 230px;border-radius:16px;background:#182251;margin-top:72px;overflow:hidden}
+.about h2,.about p{position:relative}.about canvas{position:absolute;bottom:0;left:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+.about h2{margin-bottom:18px}
+.about p.story{color:#f4f4ff;max-width:620px}
+.about p+p{margin-top:10px}
+footer{padding:105px 0 32px}
+.mail{margin-top:25px;display:flex;gap:22px;align-items:center}
+.mail a{color:var(--coral);font-weight:580;font-size:clamp(26px,4vw,55px);letter-spacing:-.04em}
+.mail a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:9px}
+#copy{border:1px solid #ffffff45;border-radius:8px;width:44px;height:44px}
+#status{font-size:14px;color:var(--coral)}
+.links{display:flex;justify-content:space-between;align-items:center;margin-top:65px;gap:20px;border-top:1px solid var(--rule);padding-top:28px;font-size:15px}
+.links>span{color:var(--dim);margin-right:auto}
+.links a{display:flex;gap:6px;align-items:center}
+.links .icon{width:17px}
+dialog{padding:0;max-width:none;width:min(92%,675px);max-height:88vh;max-height:88svh;overflow:auto;margin:auto;border:1px solid #ffffff38;border-radius:18px;background:#151c36;color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:#040717cc;backdrop-filter:blur(8px)}
+body:has(dialog[open]){overflow:hidden}
+#close{position:sticky;top:15px;margin:0 15px -40px auto;z-index:2;border-radius:50%;background:#0b1025dc;height:40px;width:40px}
+.detail{padding:32px}#caseArt{border-radius:0}
+.detail h2{font-size:30px;line-height:1.25}
+.detail p{margin:18px 0;color:#d7dcf7;line-height:1.8}
+.detail .btn{margin:12px 0 5px}
+@media(max-width:980px){
+ :root{--width:88%}nav{gap:22px;font-size:14px}nav:lang(en){gap:16px;font-size:13px;left:46%}.bio{max-width:53%}.job{grid-template-columns:1fr}.job time{grid-row:1}.split{grid-template-columns:25% 1fr}.top{height:84px}.grid{gap:36px 24px}
+}
+@media(max-width:810px),(max-aspect-ratio:4/5){
+ :root{--width:88%}
+ #home{min-height:740px;max-height:1100px}
+ .top{height:76px}.brand{font-size:19px;gap:8px}.brand svg{width:34px}
+ #menu{display:grid}.tools{gap:10px}#mode:before{display:none}
+ nav{display:none;top:68px;left:0;right:0;transform:none;background:#111634f7;border:1px solid #ffffff30;border-radius:14px;padding:10px 20px;box-shadow:0 16px 40px #08092e55}
+ nav.open{left:0;display:grid;gap:0;font-size:16px}nav a:after{display:none}nav a+a{border-top:1px solid var(--rule)}
+ .shade{background:linear-gradient(#090d3560,rgba(16,14,64,.34) 40%,transparent 56%,transparent 88%,var(--paper))}
+ .intro{top:clamp(104px,15svh,176px);transform:none}
+ #word{width:min(81vw,548px)}
+ .salute{font-size:clamp(17px,3.6vw,21px);margin-bottom:15px}
+ .bio,.bio:lang(en){max-width:min(100%,530px);font-size:clamp(16px,3.5vw,20px);margin-top:20px;letter-spacing:0}
+ .actions{gap:13px;margin-top:23px}.btn{min-height:46px;font-size:15px;padding:0 20px;gap:10px}
+ .split{display:block}.content{padding-top:70px}.grid{grid-template-columns:1fr;gap:44px}
+ .content h2{margin-bottom:30px}.copy,p.story{font-size:16px;line-height:1.7}
+ #experience{margin-top:70px;padding-top:55px}.job h3{font-size:21px}.about{margin-top:32px;padding:36px 7% 185px}
+ footer{padding-top:72px}.links{flex-wrap:wrap;font-size:14px}.links>span{flex-basis:100%;order:2}
+ .detail{padding:24px}.detail h2{font-size:24px}.bottom{bottom:16px}.scroll{display:none}.mail{gap:12px;flex-wrap:wrap}
+}
+@media(max-width:380px){.lang{gap:0}.tools{gap:4px}.btn{padding:0 14px}.location{font-size:12px}.brand{font-size:18px}.intro{top:100px}.bio,.bio:lang(en){font-size:15px}}
+@media(max-width:380px){.brand{font-size:16px}.brand svg{width:30px}.brand{gap:6px}.btn{gap:8px}}
+@media(max-width:810px){.lang button{height:40px}#mode,#menu{min-height:40px}}
+@media(min-width:981px) and (max-width:1120px){nav:lang(en){gap:22px;left:46%}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 </style>
+<noscript><style>nav,.tools,#pause,#copy,.content h2:before,#experience,#about{display:none}.grid{display:none}#projects noscript a{color:var(--coral);display:block;padding:12px 0}#home{background:linear-gradient(#181f4c,#583e82 56%,#ba6c83 75%,#0b1025)}</style></noscript>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.57.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.35-3.88-1.35-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.07-.7.07-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.11-.75.4-1.26.73-1.55-2.55-.29-5.24-1.27-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.15v3.21c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+ <symbol id="night" viewBox="0 0 24 24"><path d="M21 13a9.1 9.1 0 1 1-10-10 7.1 7.1 0 0 0 10 10Z"/><path d="M17 2v5M14.5 4.5h5M21 8v2m-1-1h2"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3M12 20v3M1 12h3m16 0h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16m8-16v16"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3 21 12 6 21Z"/></symbol>
+ <symbol id="stack" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m-14 0L19 5"/></symbol>
+ <symbol id="double" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V5a2 2 0 0 1 2-2h11v1"/></symbol>
+ <symbol id="done" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+ </defs>
+</svg>
+<main>
+<section id="home" aria-labelledby="name">
+ <canvas id="scene" aria-hidden="true"></canvas><div class="shade"></div>
+ <header>
+  <div class="wrap top">
+   <a href="#home" class="brand row" aria-label="Fitz Wu">
+    <svg aria-hidden="true" viewBox="0 0 22 20" shape-rendering="crispEdges">
+     <path fill="#ffae85" d="M9 0h4v3h-4zM4 5h14v2h2v9h-2v2H4v-2H2V7h2zM0 9h2v5H0zm20 0h2v5h-2z"/>
+     <path fill="#fff3de" d="M10 3h2v2h-2zM4 5h13v1H4zM2 7h2v2H2zM5 18h3v2H5zm9 0h3v2h-3z"/>
+     <path fill="#171941" d="M6 8h10v1h1v5H5V9h1z"/>
+     <path fill="#fff9e8" d="M7 10h2v3H7zm6 0h2v3h-2z"/>
+     <path fill="#bd5870" d="M4 17h14v1H4z"/>
+    </svg>Fitz Wu
+   </a>
+   <nav id="nav">
+    <a href="#home" data-i="home">首页</a><a href="#projects" data-i="projects">项目</a><a href="#experience" data-i="experience">经历</a><a href="#about" data-i="about">关于我</a><a href="#contact" data-i="contact">联系</a>
+   </nav>
+   <div class="tools row">
+    <div class="lang row" role="group" aria-label="语言 / 語言 / Language"><button lang="zh-CN" data-lang="zh-CN" title="简体中文" aria-label="简体中文">简</button><button lang="zh-HK" data-lang="zh-HK" title="繁體中文" aria-label="繁體中文">繁</button><button lang="en" data-lang="en" title="English" aria-label="English">EN</button></div>
+    <button id="mode" class="ctrl" aria-label="星夜"><svg class="icon" aria-hidden="true"><use href="#night"/></svg></button>
+    <button id="menu" class="ctrl" aria-controls="nav" aria-expanded="false" aria-label="菜单"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg></button>
+   </div>
+  </div>
+ </header>
+ <div class="wrap intro">
+  <div class="salute row"><span class="spark"></span><span data-i="hello">你好，我是吴珂</span></div>
+  <h1 id="name" aria-label="Fitz Wu"><span id="word" style="display:block" aria-hidden="true">Fitz Wu</span></h1>
+  <p class="bio" data-i="bio">写代码，做 AI 应用，骑公路车。</p>
+  <div class="actions row">
+   <a class="btn hot" href="#projects"><span data-i="explore">探索项目</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+   <a class="btn" href="https://github.com/WuKe29" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+  </div>
+ </div>
+ <div class="wrap bottom row">
+  <div class="location row"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-i="place">深圳 / 香港</span><time id="clock"></time></div>
+  <a href="#projects" id="scroll" class="scroll" aria-label="项目"><svg viewBox="0 0 11 9" fill="currentColor" aria-hidden="true"><path d="M0 0h2v1h2v1h3V1h2V0h2v2H9v1H7v1H4V3H2V2H0zM0 5h2v1h2v1h3V6h2V5h2v2H9v1H7v1H4V8H2V7H0z"/></svg></a>
+  <button class="ctrl" id="pause" aria-label="暂停"><svg aria-hidden="true" class="icon"><use href="#stop"/></svg></button>
+ </div>
+</section>
 <div class="wrap">
-  <header>
-    <div>
-      <h1>Fitz Wu <span>(WU Ke / 吴珂)</span></h1>
-      <div class="tag">AI application &amp; agent engineering · product background</div>
-    </div>
-    <div class="links">
-      <a href="mailto:kewu2@ln.hk">Email</a>
-      <a href="https://github.com/WuKe29">GitHub</a>
-      <a href="https://www.linkedin.com/in/wu-ke-451a01404/">LinkedIn</a>
-      <a href="resume_en.pdf">Résumé</a>
-    </div>
-  </header>
-
-  <section>
-    <h2>About</h2>
-    <p>I build LLM agents and then try to break them. MSc in Artificial Intelligence and Business Analytics (Distinction) at Lingnan University, Hong Kong; BEng in Computer Science from CSUFT.</p>
-    <p>Most recently I architected a multi-agent equity analysis system in Python — agents with scoped, read-only tool access, an execution path where agents can only propose and code executes, and a trajectory-level evaluation harness that asserts the dangerous paths are never taken. Before that, three months in SF Technology's AI Centre, owning requirements and user guides for a logistics-robotics feature and shipping a browser extension that replaced a manual data workflow.</p>
-    <p>I hold an active IANG visa and am based in Hong Kong / Shenzhen. Available immediately.</p>
-  </section>
-
-  <section>
-    <h2>Selected projects</h2>
-    <div class="proj">
-      <div class="card">
-        <h3>AI Trading Agent — multi-agent LLM system</h3>
-        <div class="meta">Python · LangGraph · LangChain · MCP · FastAPI · ~6,200 LOC · 2026</div>
-        <ul>
-          <li>Multi-agent pipeline: deterministic code scans the universe, specialist agents each receive only their own read-only tool set, a supervisor decides — <span class="hl">nothing in the pipeline can trade</span>.</li>
-          <li>Unified trust model: agents propose, code executes — 22 write-operation tools denied at build time, single-use confirmation tokens with expiry and replay protection, position and stop-loss limits enforced in code.</li>
-          <li>Caught a live failure in a repeated evaluation run: the chat agent placed a real sell order despite a prompt-level confirmation rule — traced it through the broker's order log, then removed all write tools from that agent.</li>
-          <li>Evaluation stack: 64 unit tests, 12 trajectory-level cases asserting which tools were actually called, decision replay scored against forward returns, plus run-level observability for latency, tokens and tool usage.</li>
-        </ul>
-        <div class="chips"><span class="chip">LangGraph</span><span class="chip">MCP</span><span class="chip">Human-in-the-loop</span><span class="chip">LLM evaluation</span><span class="chip">Observability</span></div>
-      </div>
-
-      <div class="card">
-        <h3>Gait-Based Person Identification</h3>
-        <div class="meta">Python · scikit-learn · PyTorch · SHAP · course paper, team lead · 2026</div>
-        <ul>
-          <li>Led a five-person study on the Kuopio IMU dataset: 51 subjects × 3 walking speeds, 47 after exclusions.</li>
-          <li>520 handcrafted features plus a 42-feature interpretable baseline, and a 1D-CNN on raw acceleration — both routes reach approximately 99% closed-set accuracy.</li>
-          <li>SHAP and Gini importance identified the pelvis as the most informative sensor and spectral features as the strongest discriminator; 48 features retained about 99% accuracy, turning model output into a sensor-selection recommendation.</li>
-        </ul>
-        <div class="chips"><span class="chip">Random forest</span><span class="chip">1D-CNN</span><span class="chip">SHAP</span><span class="chip">Feature selection</span><a class="chip" href="https://github.com/WuKe29/GaitRecognition">Repository</a></div>
-      </div>
-
-      <div class="card">
-        <h3>EngageMetrics — A/B test analysis</h3>
-        <div class="meta">Python · pandas · SciPy · course project · 2025</div>
-        <ul>
-          <li>Cleaned and joined multi-source data: employee insights, user interaction, A/B test results and education background.</li>
-          <li>Hypothesis tests by channel: Paid Ads click-through difference significant at p &lt; 0.05, other channels not significant; effect sizes visualised for a business audience.</li>
-          <li>Each experiment kept reproducible on its own Git branch.</li>
-        </ul>
-        <div class="chips"><span class="chip">A/B testing</span><span class="chip">Hypothesis testing</span><span class="chip">Data cleaning</span><a class="chip" href="https://github.com/WuKe29/engagemetrics-analysis">Repository</a></div>
-      </div>
-
-      <div class="card">
-        <h3>Gem Collector — deep reinforcement learning</h3>
-        <div class="meta">Python · PyTorch · DQN · course assignment · 2026</div>
-        <ul>
-          <li>Dueling + Double DQN with experience replay, success-biased replay buffer and five-stage curriculum learning, trained over 8,000 episodes.</li>
-          <li>Roughly 35% win rate on the hardest configuration (three enemies, 0.18 speed) versus under 10% without curriculum learning.</li>
-        </ul>
-        <div class="chips"><span class="chip">DQN</span><span class="chip">Curriculum learning</span><span class="chip">Reinforcement learning</span><a class="chip" href="https://github.com/WuKe29/CDS524-assignment1">Repository</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Skills</h2>
-    <div class="chips">
-      <span class="chip">Python</span><span class="chip">LangGraph</span><span class="chip">LangChain</span>
-      <span class="chip">MCP (client + server)</span><span class="chip">Agent safety</span><span class="chip">LLM evaluation</span>
-      <span class="chip">SQL (CTEs, window functions)</span><span class="chip">pandas / NumPy / SciPy</span>
-      <span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">SHAP</span>
-      <span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">Git / GitHub</span>
-      <span class="chip">JavaScript (Chrome MV3)</span><span class="chip">Claude Code / Cursor / Codex</span>
-    </div>
-  </section>
-
-  <section>
-    <h2>Experience</h2>
-    <div class="card">
-      <h3>SF Technology (SF Express Group) — AI Centre, Product Department</h3>
-      <div class="meta">Product Manager Intern · Jun 2026 – Sep 2026 · Shenzhen</div>
-      <ul>
-        <li>Owned the requirements definition and user guide for an AGV call-button unit in the Centre's logistics-robotics line, translating operational needs into documentation used by frontline staff.</li>
-        <li>Supported on-site deployment and testing: site surveys, on-site test runs, and findings fed back into the requirements.</li>
-        <li>Built a Chrome extension (Manifest V3) that exports structured data from cloud web pages, replacing a manual copy-paste workflow.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>Education</h2>
-    <div class="two">
-      <div class="card">
-        <h3>Lingnan University, Hong Kong</h3>
-        <div class="meta">MSc Artificial Intelligence &amp; Business Analytics · 2025 – 2026</div>
-        <p style="margin:0;color:#c7d3e1;font-size:14.5px">Distinction · CGPA 3.57 / 4.0</p>
-      </div>
-      <div class="card">
-        <h3>Central South University of Forestry and Technology</h3>
-        <div class="meta">BEng Computer Science and Technology · 2020 – 2024</div>
-        <p style="margin:0;color:#c7d3e1;font-size:14.5px">Changsha, China</p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="links" style="margin-bottom:10px">
-      <a href="mailto:kewu2@ln.hk">kewu2@ln.hk</a>
-      <a href="https://github.com/WuKe29">github.com/WuKe29</a>
-      <a href="https://www.linkedin.com/in/wu-ke-451a01404/">LinkedIn</a>
-    </div>
-    <div>© <span id="y">2026</span> Fitz Wu (WU Ke)</div>
-  </footer>
+ <section id="projects" class="content"><h2 data-i="selected">精选项目</h2><div class="grid" id="grid"></div>
+  <noscript>
+   <a href="https://github.com/WuKe29/stock-agent">Stock Agent</a>
+   <a href="https://github.com/WuKe29/GaitRecognition">Gait recognition</a>
+   <a href="https://github.com/WuKe29/engagemetrics-analysis">EngageMetrics</a>
+   <a href="https://github.com/WuKe29/CDS524-assignment1">Gem Collector</a>
+  </noscript></section>
+ <section id="experience" class="content split"><h2 data-i="journey">经历与教育</h2><div id="jobs"></div></section>
+ <section id="about" class="about content"><canvas aria-hidden="true" id="hills"></canvas><h2 data-i="after">代码之外</h2><p class="story" data-i="road"></p><p class="story" data-i="now"></p></section>
 </div>
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</main>
+<footer class="wrap" id="contact">
+ <h2 data-i="talk">聊聊你的想法</h2>
+ <div class="mail"><a href="mailto:kewu2@ln.hk">kewu2@ln.hk</a><button id="copy" class="ctrl" aria-label="复制邮箱"><svg class="icon" aria-hidden="true"><use href="#double"/></svg></button><span id="status" role="status"></span></div>
+ <div class="links"><span>© <span id="year">2026</span> Fitz Wu</span><a href="https://github.com/WuKe29" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a href="https://www.linkedin.com/in/wu-ke-451a01404/" target="_blank" rel="noopener">LinkedIn<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a href="#home"><span data-i="back">回到顶部</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></div>
+</footer>
+<dialog id="case" aria-labelledby="caseTitle">
+ <button class="ctrl" id="close" autofocus aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+ <canvas id="caseArt" class="art" width="376" height="160" aria-hidden="true"></canvas>
+ <div class="detail"><h2 id="caseTitle"></h2><div id="caseBody"></div><a class="btn hot" id="source" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span data-i="source">查看源码</span></a></div>
+</dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const read=(key)=>{try{return localStorage.getItem('fitz-'+key)}catch{return null}};
+const save=(key,value)=>{try{localStorage.setItem('fitz-'+key,value)}catch{}};
+let night=read('sky')==='night',paused=motion.matches||read('motion')==='off';
+
+// Copy deck. Each row contains Simplified Chinese, Traditional Chinese and English.
+const languages=['zh-CN','zh-HK','en'];
+const text={
+ title:['吴珂 Fitz Wu | AI 应用与数据分析','吳珂 Fitz Wu | AI 應用與數據分析','Fitz Wu (Ke Wu) | Applied AI and data analysis'],
+ summary:['吴珂的个人主页。探索 AI 智能体、步态识别和数据分析项目，以及我在深圳和香港的学习与工作经历。','吳珂的個人主頁。探索 AI 智能體、步態識別和數據分析項目，以及我在深圳和香港的學習與工作經歷。','Fitz Wu’s projects in AI agents, gait recognition and analytics, plus work and study in Shenzhen and Hong Kong.'],
+ home:['首页','首頁','Home'],projects:['项目','項目','Projects'],experience:['经历','經歷','Experience'],about:['关于我','關於我','About'],contact:['联系','聯絡','Contact'],
+ hello:['你好，我是吴珂','你好，我是吳珂','Hi, I’m Ke Wu'],
+ bio:['写代码，做 AI 应用，骑公路车。','寫程式，做 AI 應用，騎公路單車。','I build AI applications and ride road bikes.'],
+ explore:['探索项目','探索項目','View projects'],place:['深圳 / 香港','深圳 / 香港','Shenzhen / Hong Kong'],
+ play:['播放动画','播放動畫','Play animation'],pause:['暂停动画','暫停動畫','Pause animation'],
+ day:['切换到日落','切換至日落','Show sunset'],night:['切换到星夜','切換至星夜','Show night sky'],
+ menu:['打开菜单','開啟選單','Open menu'],close:['关闭','關閉','Close'],
+ selected:['精选项目','精選項目','Selected projects'],source:['查看源码','查看原始碼','View repository'],
+ journey:['我的经历','我的經歷','Experience'],
+ after:['代码之外','程式以外','Off the clock'],
+ road:['我喜欢骑公路车。骑得最远的一次，从长沙到衡阳，超过 200 公里。','我喜歡騎公路單車。最遠的一次，我從長沙踩到衡陽，全程超過 200 公里。','My longest ride took me from Changsha to Hengyang, more than 200 kilometres on a road bike.'],
+ now:['平时我也用 AI 练粤语、整理学习笔记。最近在想，一个每天都用得上的个人助手，应该记住什么，又该在什么时候问我一句？','平日我也會用 AI 練習廣東話、整理學習筆記。最近我在想，一個每天都用得上的個人助理，應該記住甚麼，又該在甚麼時候先問我一句？','I also use AI to practise Cantonese and organise my notes. That’s led me to a design question for a personal assistant. What should it remember, and when should it ask me first?'],
+ talk:['聊聊你的想法','聊聊你的想法','Let’s talk'],
+ copy:['复制邮箱','複製電郵地址','Copy email address'],copied:['已复制','已複製','Copied'],manual:['请手动复制选中的邮箱','請手動複製所選電郵地址','Select and copy the email address'],
+ back:['回到顶部','返回頂部','Back to top']
+};
+// Add or edit project descriptions here. No external content is fetched.
+const work=[
+ {repo:'stock-agent',tech:['Python','LangGraph','MCP','FastAPI'],
+ name:['Stock Agent · 多智能体研究助手','Stock Agent · 多智能體研究助理','Stock Agent'],
+ lead:['让三个智能体分别读行情、财报和新闻，再汇总研究结果。聊天中的交易提案需要用户单独确认。','由三個智能體分別閱讀行情、財報和新聞，再整合研究結果。對話中的交易提案須由用戶另行確認。','Three agents review market data, financials and news. Any order proposed in the chat needs a separate human confirmation.'],
+ detail:[
+ ['做这个个人项目时，我最关心的是如何把模型的判断与实际执行分开。研究流程预先获取数据，让三个分析角色并行处理，再由主管智能体整合。动态筛选模式下，一轮最多调用五次模型。','做這個個人項目時，我最關心的是如何分開模型的判斷與實際執行。研究流程先取得資料，由三個分析角色並行處理，再交給主管智能體整合。動態篩選模式下，每輪最多呼叫模型五次。','I wanted to separate a model’s judgement from the actions the software could take. Three analysts work in parallel on prefetched data. A supervisor combines their findings. A full cycle with dynamic screening is capped at five model calls.'],
+ ['聊天助手可以查询或拟定提案。只有服务端能生成复核卡片，用户需要在原会话中确认。单靠一条模型回复无法提交委托。','對話助理可以查詢資料或擬訂提案。只有伺服器可以產生覆核卡，用戶須在原對話中確認。單靠模型的文字回覆無法提交指令。','The chat assistant can query data or draft a proposal. Only the server can issue a review card. The user confirms it in the original conversation, so a text response alone cannot submit an order.'],
+ ['我用 12 个场景检查工具调用记录，分别验证权限边界和工具选择。定时简报通过 Telegram 和邮件发送。','我用 12 個情境檢查工具呼叫記錄，分別驗證權限界線和工具選擇。定時簡報透過 Telegram 和電郵發送。','I used 12 scenarios to check which tools were called and whether permissions were respected. Scheduled reports go out via Telegram and email.']]},
+ {repo:'GaitRecognition',tech:['Python','scikit-learn','PyTorch','SHAP'],
+ name:['步态身份识别','步態身份識別','Gait recognition'],
+ lead:['如果只能佩戴一个传感器，应该放在哪里？我们比较了七个位置的 127 种组合。','如果只能佩戴一個感測器，應該放在哪裏？我們比較了七個位置的 127 種組合。','Where would you place a single motion sensor? We compared 127 combinations across seven positions.'],
+ detail:[
+ ['在这项硕士课程研究中，我带领五人小组，负责实验设计和结果解读。我们用 Kuopio 数据集里 47 位受试者的 2,919 条步行记录，比较了随机森林与一维卷积网络。','在這項碩士課程研究中，我帶領五人小組，負責實驗設計和結果分析。我們用 Kuopio 數據集中 47 位參加者的 2,919 筆步行記錄，比較隨機森林與一維卷積神經網絡。','I led a five-person MSc project and focused on experimental design and interpretation. We compared random forests with a 1D convolutional network on 2,919 Kuopio walking trials from 47 participants.'],
+ ['骨盆是表现最好的单一佩戴位置。保留 48 个特征后，随机森林平均验证准确率为 99.44%。这是闭集识别，训练和验证阶段包含相同的人，使用不同的步行记录。','骨盆是表現最佳的單一佩戴位置。保留 48 個特徵後，隨機森林的平均驗證準確率為 99.44%。這是閉集識別，訓練與驗證階段包含相同的人，採用不同的步行記錄。','The pelvis was the strongest single sensor location. A random forest using 48 features averaged 99.44% validation accuracy in a closed set. The same people appeared in training and validation, with different walks in each split.'],
+ ['当我们改用快走数据训练、慢走数据测试时，探索性实验的准确率降到约 85%。步速变化是模型落地前要面对的问题。','當我們改用快走數據訓練、慢走數據測試時，探索性實驗的準確率降至約 85%。步速改變是實際使用時要考慮的問題。','In an exploratory test, training on fast walks and testing on slow walks brought accuracy down to about 85%. Walking speed mattered outside the original split.']]},
+ {repo:'engagemetrics-analysis',tech:['pandas','SciPy','A/B testing'],
+ name:['EngageMetrics · 渠道分析','EngageMetrics · 渠道分析','EngageMetrics'],
+ lead:['同一项改动，在不同渠道的效果一样吗？我把 A/B 测试拆到渠道层面，比较点击率的变化。','同一項改動在不同渠道的效果一樣嗎？我按渠道拆解 A/B 測試，比較點擊率的變化。','Does the same change work across channels? I broke down an A/B test by channel to compare click-through rates.'],
+ detail:[
+ ['这项课程作业需要合并多份数据。我先清理用户交互和实验记录，再按渠道比较实验组和对照组，计算差异并可视化效应量。','這項課程作業需要合併多份數據。我先清理用戶互動和實驗記錄，再按渠道比較實驗組和對照組，計算差異並以圖表呈現效應量。','I cleaned and joined interaction and experiment records for a course project, then compared treatment and control groups within each channel and plotted the effect sizes.'],
+ ['付费广告渠道的点击率差异达到了单项检验的显著性阈值，其他渠道没有。这个结果可以指导下一轮验证，不能据此推断所有渠道都有效。','付費廣告渠道的點擊率差異達到單項檢驗的顯著性門檻，其他渠道則沒有。結果可用於設計下一輪驗證，不能推斷所有渠道都有效。','Paid ads crossed the individual test threshold of p < 0.05. The other channels did not. I’d use that result to design a follow-up experiment before recommending a wider rollout.']]},
+ {repo:'CDS524-assignment1',tech:['Python','PyTorch','Double DQN'],
+ name:['Gem Collector · 强化学习','Gem Collector · 強化學習','Gem Collector'],
+ lead:['先学会收集宝石，再学会躲避敌人。通过五个逐渐变难的关卡，训练智能体做连续决策。','先學會收集寶石，再學會避開敵人。透過五個難度漸增的關卡，訓練智能體作連續決策。','First collect gems, then dodge enemies. A five-stage curriculum teaches an agent to handle progressively harder levels.'],
+ detail:[
+ ['这项强化学习作业结合了 Dueling DQN 和 Double DQN。我调整经验回放的采样方式，让智能体更频繁地复习成功轨迹。','這項強化學習作業結合了 Dueling DQN 和 Double DQN。我調整經驗回放的抽樣方式，讓智能體更頻密地重溫成功軌跡。','For this reinforcement learning assignment, I combined Dueling DQN and Double DQN. I biased replay sampling towards successful episodes so the agent could revisit useful sequences more often.'],
+ ['训练共进行 8,000 回合。在三个敌人、速度 0.18 的高难度配置下，使用课程学习的胜率约为 35%，没有课程学习时低于 10%。','訓練共進行 8,000 回合。在三個敵人、速度 0.18 的高難度設定下，使用課程學習的勝率約為 35%，沒有課程學習時低於 10%。','Training ran for 8,000 episodes. On the hardest setting, with three enemies at speed 0.18, the curriculum run won roughly 35% of games compared with under 10% without the curriculum.']]}
+];
+const historyItems=[
+ ['2026.06 – 2026.09',['顺丰科技','順豐科技','SF Technology'],['人工智能中心 · 产品经理实习生','人工智能中心 · 產品經理實習生','Product Manager Intern, AI Centre'],
+ ['我和团队梳理了物流机器人运营报表的筛选条件和统计口径，写了一个 Chrome 扩展，把网页数据整理成 Excel 报表。也参与了机器人呼叫按钮盒的现场部署和测试。','我和團隊釐清物流機械人營運報表的篩選條件及統計方式，開發 Chrome 擴充功能，將網頁數據整理成 Excel 報表。我也參與了機械人呼叫按鈕盒的現場部署和測試。','I worked with the team to define filters and metrics for logistics robot reports, built a Chrome extension to turn web data into Excel reports and helped deploy and test robot call buttons on site.']],
+ ['2025.09 – 2026.11',['岭南大学（香港）','嶺南大學（香港）','Lingnan University, Hong Kong'],['人工智能与商业分析理学硕士 · Distinction','人工智能與商業分析理學碩士 · Distinction','MSc in Artificial Intelligence and Business Analytics, Distinction']],
+ ['2020.09 – 2024.07',['中南林业科技大学','中南林業科技大學','Central South University of Forestry and Technology'],['计算机科学与技术工学学士','計算機科學與技術工學學士','BEng in Computer Science and Technology']]
+];
+
+// Draw the name as hand-set pixel letters with a warm highlight and violet depth.
+function wordmark(){
+ const glyphs=[
+ ['11111111','11111111','11000000','11000000','11111110','11111110','11000000','11000000','11000000','11000000'],
+ ['110','110','000','110','110','110','110','110','110','110'],
+ ['001100','001100','001100','111111','111111','001100','001100','001100','001111','000111'],
+ ['0000000','0000000','0000000','1111111','1111111','0000110','0001100','0011000','1111111','1111111'],
+ ['0','0','0','0','0','0','0','0','0','0'],
+ ['110000011','110000011','110000011','110000011','110000011','110010011','110111011','111111111','111101111','011000110'],
+ ['0000000','0000000','0000000','1100011','1100011','1100011','1100011','1100011','1111111','0111101']];
+ let x=0,d='';
+ glyphs.forEach((g,n)=>{
+  g.forEach((row,y)=>{for(let j=0;j<row.length;j++)if(row[j]==='1')d+='M'+(x+j)+' '+y+'h1v1h-1z'});
+  x+=g[0].length+([1.5,.3,1,1.4,1.5,1.4,0][n])
+ });
+ $('#word').innerHTML='<svg viewBox="0 0 '+x+' 10.4" shape-rendering="crispEdges"><path fill="#d5bce2" transform="translate(0 .38)" d="'+d+'"/><path fill="currentColor" d="'+d+'"/></svg>'
+}
+
+// Original pixel landscape. Static layers are cached. Only the rider, water and stars move.
+const scene=$('#scene'),screen2d=scene.getContext('2d',{alpha:false}),back=document.createElement('canvas');
+let ctx,W,H,sx,sy,sunR,water,road,small,rand,stars=[],ripples=[],cloudSeed;
+const R=Math.round, PI=Math.PI, TAU=2*PI;
+function seed(n){return ()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296}}
+function rect(x,y,w,h,c){if(w<=0||h<=0)return;ctx.fillStyle=c;ctx.fillRect(R(x),R(y),Math.max(1,R(w)),Math.max(1,R(h)))}
+function line(x,y,a,b,c,w=1){
+ x=R(x);y=R(y);a=R(a);b=R(b);
+ const dx=Math.abs(a-x),dy=-Math.abs(b-y),u=x<a?1:-1,v=y<b?1:-1;
+ let e=dx+dy;
+ ctx.fillStyle=c;
+ for(;;){ctx.fillRect(x-(w>>1),y-(w>>1),w,w);if(x===a&&y===b)break;const k=2*e;if(k>=dy){e+=dy;x+=u}if(k<=dx){e+=dx;y+=v}}
+}
+function chain(coords,color,w=1){for(let i=2;i<coords.length;i+=2)line(coords[i-2],coords[i-1],coords[i],coords[i+1],color,w)}
+function ball(x,y,r,c){
+ for(let j=-r;j<=r;j++){let s=R(Math.sqrt(r*r-j*j));rect(x-s,y+j,2*s+1,1,c)}
+}
+function wash(y1,y2,stops){
+ const g=ctx.createLinearGradient(0,y1,0,y2);for(const [at,col] of stops)g.addColorStop(at,col);return g
+}
+function glow(x,y,r,c){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,c.slice(0,7)+'00');rect(x-r,y-r,2*r,2*r,g)
+}
+function star(x,y,z,c){
+ rect(x-z,y,2*z+1,1,c);rect(x,y-z,1,2*z+1,c);
+ if(z>2)rect(x-1,y-1,3,3,c)
+}
+function cloud(x,y,width,height,colors){
+ const humps=Array.from({length:9},()=>[rand()*.88+.06,rand()*.24+.09,rand()*.82+.15]);
+ let wig=0;
+ for(let i=0;i<width;i+=2){
+  const t=i/width;
+  let peak=.08;
+  for(let [a,b,h] of humps){let q=(t-a)/b;if(Math.abs(q)<1)peak=Math.max(peak,h*Math.sqrt(1-q*q))}
+  wig=wig*.85+rand()*.22-.11;
+  let h=R(Math.max(1,(peak+wig)*height*Math.pow(Math.sin(t*PI),.55))),k=R(height*.12*wig+height*.11*Math.sin(8*t));
+  rect(x+i,y-h,2,h+k,colors[0]);
+  rect(x+i,y+k-1,2,1+rand()*height*.07,colors[1]);
+  if(h>4&&rand()<.7)rect(x+i,y-h,2,1,colors[2]);
+ }
+ for(let i=0;i<10;i++){let l=rand()*width*.4;rect(x+(width-l)*rand(),y+2+rand()*height*.24,l,1,i%3?colors[0]:colors[1])}
+}
+function ridge(w,y,magnitude,col,key,shape){
+ let n=0,last=0;const field=[];
+ for(let x=0;x<w;x++){
+  const u=x/w, t=u*8+key;
+  n=.78*n+(rand()-.5)*.1;
+  const profile=.4+.16*Math.cos(3*t)+.15*Math.sin(5*t)+.08*Math.sin(12*t)+.037*Math.cos(27*t)+n;
+  last=R(y-magnitude*(shape?shape(u,profile):profile));
+  rect(x,last,1,y-last+3,col);field.push(last);
+ }return field
+}
+function tower(x,b,w,h,body,side,light,type){
+ x=R(x);b=R(b);w=R(w);h=R(h);let y=b-h;
+ const mid=x+R(w*.55);
+ rect(x,y,w,h,body);rect(x,y,R(w*.38),h,side);
+ if(type===1){
+  rect(x+1,y-3,w-2,4,body);rect(x+3,y-5,w-6,3,side);
+  for(let j=x+2;j<x+w-1;j+=3)rect(j,y,1,h,'#d6abf02f');
+ }else if(type===2){
+  rect(x,y-8,R(w*.42),10,body);
+  rect(x,y-14,1,8,body);rect(x+3,y-16,1,10,body);rect(x+3,y-17,1,1,'#ffd49d');
+  for(let k=0;k<h-w;k+=w){line(x,y+k,x+w-1,y+k+w,light);line(x+w-1,y+k,x,y+k+w,light)}
+ }else if(type===3){
+  for(let j=0;j<14;j++)rect(x+R(j*w/28),y-j,w-2*R(j*w/28),1,body);
+  rect(mid-1,y-20,1,13,body);rect(mid-1,y-21,1,1,'#ffc9a9');rect(mid-2,y-6,1,h,'#efaab956')
+ }else{
+  if(rand()<.55)rect(x+1,y-2,w*.55,2,side);
+  if(rand()<.22){rect(mid,y-5,1,5,body);rect(mid,y-5,1,1,light)}
+ }
+ for(let j=y+3;j<b-1;j+=3){
+  if(type!==2&&rand()<.09)rect(x+1,j,w-2,1,'#e4abdd44');
+  for(let i=x+1;i<x+w-1;i+=2)if(rand()<.32)rect(i,j,1,1,rand()<.55?light:'#b4baff6e')
+ }
+}
+function city(){
+ const s=Math.min(H/405,W/480)*(small?1.4:1);
+ for(let layer=0;layer<3;layer++){
+  const color=(night?['#414383','#292e66','#151d48']:['#ba7498','#765890','#423c79'])[layer];
+  for(let x=-2;x<W;){
+   const ratio=x/W, near=Math.max(0,1-Math.abs(ratio-.8)*3.1);
+   let w=R(3+rand()*9*s),h=R((5+rand()*(19+near*32))*(1-layer*.26)*s);
+   if(Math.abs(x-sx)<sunR*.84)h=R(h*.5);
+   tower(x,water,w,h,color,['#f4ada135','#f7adc345','#b78bc744'][layer],layer===0?'#ffe6bd77':'#ffcc9bba',0);x+=w+R(rand()*2)
+  }
+  if(layer===1){
+   for(let [dx,width,height,kind] of [[-1.76,12,49,0],[-1.36,13,64,1],[-1.05,7,35,0],[.52,10,40,0],[.97,14,62,2],[1.41,11,48,0],[1.89,14,78,3],[2.16,8,49,0]]){
+    const x=sx+sunR*dx;
+    tower(x,water,Math.max(6,width*s),height*s,night?'#21245a':'#574783',night?'#4a4690':'#976099','#ffcd9f',kind)
+   }
+  }
+ }
+ rect(0,water-3,W,4,night?'#101737':'#373261');
+ for(let i=0;i<W/2;i++)rect(rand()*W,water-3+rand()*2,1+rand()*2,1,rand()<.75?'#ffd4a0':'#a6caff')
+}
+function paintSky(){
+ ctx=back.getContext('2d');rand=seed(76);stars=[];ripples=[];
+ sx=R(W*(small?.698:.728));sy=R(H*(small?.593:.409));sunR=R(Math.min(H*(small?.081:.122),W*(small?.151:.092)));
+ road=R(H*.854);water=R(H*(small?.747:.696));
+ rect(0,0,W,H,wash(0,water,night?[[0,'#080d2d'],[.48,'#172464'],[.8,'#4354a6'],[1,'#ae83c4']]:[[0,'#111a48'],[.33,'#383683'],[.55,'#7951b0'],[.76,'#df779d'],[.91,'#ff987d'],[1,'#ffcd8d']]));
+ glow(sx,sy+sunR*.66,sunR*4.7,night?'#408eff55':'#ff8364ba');
+ glow(sx,sy,sunR*1.95,night?'#85bdff66':'#ffbe62af');
+ for(let i=0;i<W*H/(night?340:920);i++){
+  let x=R(rand()*W),y=R(rand()*sy*1.17);
+  if(y<50&&x>W*.75)continue;
+  if((x-sx)**2+(y-sy)**2<sunR*sunR*1.7)continue;
+  if(rand()<.22)stars.push([x,y,rand()*6,rand()<.2?2:1]);
+  else rect(x,y,rand()>.98?2:1,1,rand()<.2?'#f9ecffab':'#c2c7ff60');
+ }
+ for(const [x,y,k] of [[.57,.19,3],[.87,.265,2],[.46,.29,2],[.052,.50,2],[.665,.117,1],[.31,.17,1],[.948,.419,1]]){
+  if(!small||x>.82)star(R(x*W),R(y*H),k,'#fff5d9')
+ }
+ if(night){
+  let rr=R(sunR*.78);ball(sx,sy,rr,'#edf0ff');
+  for(let i=0;i<19;i++){let a=rand()*TAU,d=rand()*rr*.85;ball(sx+Math.cos(a)*d,sy+Math.sin(a)*d,R(rand()*rr*.15),'#c3cdf66f')}
+ }else{
+  const g=wash(sy-sunR,sy+sunR,[[0,'#fffbd1'],[.42,'#ffe8a1'],[.75,'#ffbf76'],[1,'#ff966f']]);
+  for(let j=-sunR;j<=sunR;j++){
+   if(j>sunR*.08&&j%5===0||j>sunR*.56&&j%5===1)continue;
+   let d=R(Math.sqrt(sunR*sunR-j*j));rect(sx-d,sy+j,2*d+1,1,g)
+  }
+ }
+ const dusk=night?['#26295d','#6f6fbd','#303776']:['#63458b','#ffad96','#9e60a0'];
+ const pink=night?['#3c4180','#8387c8','#464992']:['#db7195','#ffbc93','#fc8e98'];
+ const high=night?['#171e4b','#41487b','#283161']:['#463788','#99569b','#544590'];
+ cloud(W*.83,sy-sunR*1.14,W*.28,H*.048,high);
+ cloud(W*.52,sy-sunR*.94,W*.105,H*.033,high);
+ if(small)cloud(-W*.08,sy-sunR*1.35,W*.29,H*.043,high);
+ cloud(sx+sunR*.58,sy+sunR*.38,W*.36,H*.081,dusk);
+ cloud(sx-sunR*3.25,sy+sunR*.68,sunR*2.8,H*.041,pink);
+ cloud(-W*.14,sy+.61*sunR,W*.23,H*.052,dusk);
+ if(small)cloud(W*.27,sy+1.18*sunR,W*.22,H*.044,dusk);
+ for(let i=0;i<41;i++){
+  const y=sy+rand()*(water-sy)*.72;
+  rect((.49+rand()*.54)*W,y,rand()*W*.085,rand()<.8?1:2,night?'#bfb5ff33':'#ffc19a7a')
+ }
+ // Ridgelines, the high-rise shore, and the harbour.
+ for(let i=0;i<3;i++){
+  let mag=(water-sy)*[.99,.84,.62][i];
+  ridge(W,water,mag,(night?['#4b4687','#353772','#25285c']:['#c46a91','#98588b','#664d89'])[i],7+i*1.17,(u,p)=>p*(.56+.2*Math.sin(u*17+1))+.12*Math.max(0,1-Math.abs(u-.43)*7)+.3*Math.max(0,(u-.86)*8));
+ }
+ city();
+ rect(0,water,W,road-water,wash(water,road,night?[[0,'#364284'],[1,'#152351']]:[[0,'#f68c99'],[.35,'#88589d'],[1,'#363974']]));
+ for(let i=0;i<W*1.8;i++)rect(rand()*W,water+rand()*(road-water),1+rand()*10,1,rand()<.58?'#25285a55':'#fbb9ee45');
+ for(let i=0;i<200;i++){
+  const f=rand(),x=sx+(rand()+rand()-1)*sunR*(1.45-f*.44);
+  ripples.push([x,water+f*(road-water),1+rand()*sunR*.44,rand()*6]);
+ }
+ for(let i=0;i<W*.33;i++){
+  let x=rand()*W;rect(x,water+1+rand()*8,1+rand()*4,1,rand()<.5?'#ffe499bd':'#bbb4ffc4')
+ }
+ // A headland and trees frame the bay.
+ const land=ridge(W,road,H*.43,night?'#10183e':'#272752',2,(u,p)=>Math.max(0,(.56-u)*1.24*(p+.5))+.01+Math.max(0,(u-.88)*2.15*(p+.5)));
+ for(let x=0;x<W;x+=2){
+  if(road-land[x]<5)continue;
+  const h=R(rand()*9+2);
+  rect(x,land[x]-h,3,h+7,'#1d204c');if(rand()<.4)rect(x,land[x]-2,1,1,'#ffd095')
+ }
+ for(let j=0;j<W*.78;j++){
+  let x=R(rand()*(W-1));if(road-land[x]<8)continue;
+  rect(x,land[x]+rand()*(road-land[x]),1+rand()*2,1,rand()>.42?'#ffc591':'#bf86c1')
+ }
+ // Near silhouettes on both edges.
+ for(let side=0;side<2;side++){
+  for(let i=0;i<(side?.052:.132)*W;i+=2){
+   let x=side?W-1-i:i, z=i/W, size=H*(side?.21:.32)*Math.max(0,1-z/(side?.055:.14))*(.3+.75*rand());
+   rect(x,road-size*.54,3,size*.54+3,'#121735');
+   if(rand()<.3)tree(x,road,R(size*.93),'#101635');
+  }
+ }
+ rect(0,road,W,H-road,'#0b1025');
+ rect(0,road,W,3,night?'#716aaa':'#d88190');
+ rect(0,road+3,W,3,'#463967');
+ rect(0,road+6,W,H*.054,night?'#1b2345':'#2a254a');
+ rect(0,road+7,W,1,'#77609d');
+ for(let i=0;i<W*.52;i++)rect(rand()*W,road+rand()*H*.051+7,rand()*8,1,'#17193588');
+ rect(0,road+H*.06,W,1,'#654269');
+}
+function tree(x,y,h,c){
+ rect(x-1,y-h,2,h,c);
+ for(let i=3;i<h;i+=2){
+  let a=R(i*.2*(.4+rand()*.65));
+  line(x-a,y-h+i+2,x,y-h+i-1,c,2);line(x,y-h+i-1,x+a,y-h+i+2,c,2)
+ }
+}
+
+// Side-on road bike. Each knee follows a two-link joint from hip to pedal.
+function rider(mx,my,scale,t){
+ const X=x=>R(mx+x*scale),Y=y=>R(my+y*scale);
+ const stroke=(pts,c,n=1)=>chain(pts.map((x,i)=>i%2?Y(x):X(x)),c,Math.max(1,R(n*scale)));
+ const dot=(x,y,r,c)=>ball(X(x),Y(y),Math.max(1,R(r*scale)),c);
+ const b=(x,y,w,h,c)=>rect(X(x),Y(y),w*scale,h*scale,c);
+ const ink='#0c1028',skin='#f8a27c',kit='#ff784e',shade='#a03e58',lit='#ffcb92',frame='#ff8249',phase=t*4.1+2;
+ for(let w of [-23,23]){
+  for(let j=0;j<8;j++){
+   let a=j*PI/4+phase*2.1;
+   stroke([w,-14,w+Math.cos(a)*13,-14+Math.sin(a)*13],'#68628eaa')
+  }
+  for(let i=0;i<52;i++){
+   const x=i*TAU/52,z=(i+1)*TAU/52;
+   stroke([w+14*Math.cos(x),-14+14*Math.sin(x),w+14*Math.cos(z),-14+14*Math.sin(z)],ink,2.6);
+   if(i>28&&i<42)stroke([w+15*Math.cos(x),-14+15*Math.sin(x),w+15*Math.cos(z),-14+15*Math.sin(z)],'#ed9d88')
+  }
+  dot(w,-14,2,ink)
+ }
+ const lift=Math.cos(phase*2)*.65;
+ function leg(a,front){
+  let px=-3+6*Math.cos(a),py=-13+6*Math.sin(a),ax=px-2,ay=py-2.5;
+  let dx=ax+10,dy=ay+37-lift,d=Math.hypot(dx,dy);
+  let k=Math.sqrt(Math.max(0,17*17-d*d*.25));
+  let kx=-10+dx/2+k*dy/d,ky=-37+lift+dy/2-k*dx/d;
+  stroke([-3,-13,px,py],ink,2);
+  stroke([kx,ky,ax,ay],ink,4.6);
+  stroke([kx,ky,ax,ay],front?skin:'#ac5670',2.8);
+  stroke([kx*.21+ax*.79,ky*.21+ay*.79,ax,ay],front?'#fdf0cd':'#9184a5',3);
+  stroke([ax-1,ay,px+3,py-1],ink,3);
+  stroke([-10,-37+lift,kx,ky],ink,8);
+  stroke([-9,-37+lift,kx,ky-1],front?'#282651':'#161733',5);
+  stroke([kx*.8-2,ky*.8-7,kx,ky],front?'#f28d65':'#a65267',4);
+ }
+ leg(phase+PI,false);
+ stroke([-23,-14,-9,-32,13,-32,-3,-13,-23,-14,-3,-13,-11,-38],ink,3);
+ stroke([-23,-14,-9,-32,13,-32,-3,-13,-10,-34],frame,1.6);
+ stroke([-23,-14,-4,-11,-1,-14,-23,-14],ink);
+ stroke([23,-14,12,-36,19,-37,21,-34,20,-32,18,-32],ink,2.5);
+ stroke([23,-14,14,-31],lit,1.3);
+ stroke([-16,-38,-7,-38],ink,3);dot(-3,-13,3,ink);dot(-3,-13,1,lit);
+ leg(phase,true);
+ // Jersey, helmet, glasses and hands.
+ let h=lift;
+ stroke([-11,-39+h,-4,-45+h,6,-49+h,12,-48+h],ink,11);
+ stroke([-11,-40+h,-4,-46+h,6,-50+h,11,-49+h],shade,9);
+ stroke([-12,-41+h,-5,-47+h,6,-51+h,11,-49+h],kit,7);
+ stroke([-14,-43+h,-6,-50+h,6,-54+h,10,-53+h],lit,1.8);
+ stroke([-12,-40+h,-8,-38+h],'#ffd99c',2);
+ stroke([8,-49+h,13,-42+h,20,-36],ink,4.5);
+ stroke([10,-47+h,13,-42+h,19,-37],skin,2.9);
+ stroke([9,-49+h,11,-45+h],kit,5);dot(19,-36,1.8,ink);
+ dot(15,-54+h,5,ink);stroke([11,-52+h,16,-54+h],skin,3);
+ b(15,-55+h,5,5,skin);b(17,-53+h,4,2,lit);b(15,-55+h,7,2,ink);
+ b(12,-56+h,4,4,ink);stroke([10,-58+h,14,-60+h,19,-59+h,21,-56+h,12,-56+h],'#fef0cd',3);
+ stroke([11,-57+h,19,-56+h],'#b897b0',1);
+ b(13,-60+h,2,2,ink);b(17,-59+h,2,2,ink);
+ b(18,-55+h,3,1,'#9ae9ff');b(-16,-36,2,2,'#ff5969')
+}
+function frame(t){
+ ctx=screen2d;ctx.drawImage(back,0,0);
+ for(let [x,y,p,r] of stars){let a=.5+.5*Math.sin(t*1.8+p);ctx.globalAlpha=.24+a*.75;star(x,y,a>.84?r:0,'#fff9e5')}
+ ctx.globalAlpha=1;
+ // A few swifts cross the sky above the water.
+ for(let [dx,dy,s] of [[-1.62,-.48,1],[-1.28,-.8,.85],[-1.98,-.93,.68],[1.31,-.66,.72]]){
+  let x=sx+sunR*dx+Math.sin(t*.31+dx)*4,y=sy+sunR*dy+Math.cos(t*.65+dx)*3;
+  let wing=(Math.cos(t*3+dx*8)*2-1)*s;
+  chain([x-5*s,y+wing,x-2*s,y-1,x,y+1,x+2*s,y-1,x+5*s,y+wing-1],night?'#171940':'#462e67',Math.max(1,R(s*sunR/44)))
+ }
+ for(let [x,y,l,p] of ripples){
+  let a=Math.sin(t*1.9+p);
+  if(a>-.32)rect(x+a*2-l/2,y,l,1,night?(a>.6?'#9cbafa':'#8a80d0'):(a>.5?'#ffe994':'#ffc199b5'))
+ }
+ // Road and guard rail, moving at the rider's pace.
+ const scale=Math.min(H*.00342,W*(small?.00394:.00202)),gap=R(74*scale),offset=t*37*scale;
+ const top=road-R(24*scale);
+ for(let x=-(offset%gap);x<W+10;x+=gap){
+  rect(x,top,4*scale,road-top,'#111638');rect(x,top,1,road-top,'#925774');
+  rect(x+scale,top+scale,2*scale,scale,'#ffd49c')
+ }
+ rect(0,top,W,3*scale,'#191a3c');rect(0,top,W,1,night?'#8883cc':'#ffc295');
+ rect(0,top+10*scale,W,1.8*scale,'#181935');rect(0,top+10*scale,W,1,night?'#66579c':'#bb6989');
+ for(let x=-(offset*1.8%(gap*1.55));x<W;x+=gap*1.55)rect(x,road+H*.045,gap*.77,1.5*scale,night?'#555385':'#c18381');
+ let mx=R(W*(small?.651:.749)+Math.sin(t*.5)*4),my=road+R(8*scale);
+ rect(mx-46*scale,my-1,84*scale,2,'#14132c');rect(mx-61*scale,my,52*scale,2,'#14132c88');
+ rider(mx,my,scale,t);
+}
+let elapsed=0,last=0,raf=0,visible=true;
+function tick(ms){
+ if(paused||!visible||document.hidden){raf=0;last=0;return}
+ if(ms-last>=49){elapsed+=last?Math.min((ms-last)/1000,.1):0;frame(elapsed);last=ms}
+ raf=requestAnimationFrame(tick)
+}
+function start(){if(!raf&&!paused&&visible&&!document.hidden)raf=requestAnimationFrame(tick)}
+function resize(){
+ let w=scene.clientWidth,h=scene.clientHeight;
+ small=matchMedia('(max-width:810px),(max-aspect-ratio:4/5)').matches;
+ const scale=Math.max(1.5,w/820,h/500);
+ W=scene.width=back.width=R(w/scale);H=scene.height=back.height=R(h/scale);
+ paintSky();frame(elapsed);start()
+}
+function watch(){
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;start()}).observe(scene);
+ document.addEventListener('visibilitychange',()=>{start();setClock()});
+ motion.addEventListener?.('change',e=>{paused=e.matches;controls();start()});
+ let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{resize();paintAbout()},90)})
+}
+
+// Miniatures for the four projects.
+function cover(canvas,no){
+ ctx=canvas.getContext('2d');rand=seed(987+no);
+ let c=['#5255ae','#106680','#a44f77','#754aaa'][no],ink='#131838';
+ rect(0,0,376,160,wash(0,160,[[0,ink],[1,c]]));glow(188,88,170,c);
+ for(let i=0;i<140;i++)star(rand()*375,rand()*159,rand()>.96?2:0,'#f5efff80');
+ const block=(x,y,w,h,fill,side,top)=>{
+  rect(x,y,w,h,fill);rect(x+w,y-5,8,h+1,side);
+  for(let i=0;i<8;i++){
+   rect(x+i,y-i,w,1,top);rect(x+w+i,y+h-i,1,i,side);rect(x+i,y-i,1,i,top);
+  }
+ };
+ if(no===0){
+  for(let x=0;x<376;x+=10) tower(x,160,10,8+rand()*51,ink,'#252a68','#ed9eae',0);
+  rect(163,108,50,27,ink);rect(147,130,82,8,ink);
+  rect(113,26,150,93,ink);rect(109,30,158,85,ink);
+  rect(114,25,148,88,'#9aa0ec');rect(110,29,156,80,'#aeb3f9');rect(115,25,146,3,'#e4d6fd');
+  rect(119,34,138,68,ink);rect(122,37,132,62,'#213055');
+  for(let x=127;x<251;x+=13)rect(x,37,1,62,'#485089');
+  for(let y=43;y<98;y+=11)rect(122,y,132,1,'#475284');
+  for(let i=0;i<16;i++){
+   let x=i*8+128,y=79-i*2+Math.cos(i*1.2)*6;
+   let k=i%5===0||i%5===2?'#ff858a':'#69edcb';
+   rect(x,y-7,1,19,k);rect(x-2,y-3,5,11,k)
+  }
+  rect(239,106,12,3,'#62ffd6');rect(164,119,47,11,'#5c5c9f');rect(147,130,80,4,'#b1b7fa');
+  for(let [x,y] of [[89,65],[276,44],[291,82]])star(x,y,4,'#ffeeae')
+ }else if(no===1){
+  for(let x=0;x<376;x+=16)rect(x,0,1,160,'#a4ecff14');
+  for(let y=0;y<160;y+=16)rect(0,y,376,1,'#a4ecff14');
+  for(let i=0;i<376;i++){
+   for(let j=0;j<2;j++)rect(i,86+Math.sin(i/7+j*4)*9+Math.sin(i/20)*Math.sin(i/5)*22,1,2,j?'#66bade99':'#4bffcda1')
+  }
+  function stride(x,s,main){
+   let bright=main?'#e0fbfd':'#74d5ff',dark=main?'#4eb7d6':'#58b4de';
+   let far=[x,77,x+9*s,104,x+30*s,129,x+39*s,129],near=[x,77,x-17*s,104,x-31*s,129,x-22*s,130];
+   chain(far,dark,7);chain([x+6,46,x-10*s,66,x-22*s,71],dark,5);
+   chain([x+6,38,x+6,54,x,78],bright,13);ball(x+8,28,10,bright);
+   chain(near,bright,7);chain([x+6,46,x+17*s,67,x+34*s,57],bright,6);
+   if(main) for(let [a,b] of [[6,47],[0,77],[9,104],[-17,104],[30,127],[-31,127],[17,67]]){
+    ball(x+a,b,5,'#131e37');ball(x+a,b,3,'#ffae80')
+   }
+  }
+  ctx.globalAlpha=.2;stride(88,.65,false);ctx.globalAlpha=.46;stride(130,.32,false);ctx.globalAlpha=1;stride(188,1,true);
+  for(let [x,y,dx,dy] of [[139,16,1,1],[240,16,-1,1],[139,140,1,-1],[240,140,-1,-1]])
+   chain([x+12*dx,y,x,y,x,y+12*dy],'#91e8ff',2)
+ }else if(no===2){
+  for(let i=0;i<9;i++){line(0,140+i*5,376,140+i*5,'#ffc6b533');line(188+i*56-224,160,188+i*36-144,140,'#ffc6b533')}
+  for(let i=0;i<4;i++)for(let j=0;j<2;j++){
+   let h=[29,44,64,48,54,80,77,93][i*2+j];
+   block(89+i*53+j*19,132-h,15,h,...(j?['#f19179','#b44c62','#ffe09c']:['#9e9fec','#5954ae','#e9d9ff']))
+  }
+  let pts=[69,87,121,50,175,63,229,34,284,24];
+  chain(pts,'#fff6e2',2);
+  for(let i=0;i<pts.length;i+=2){ball(pts[i],pts[i+1],4,'#fff6e2');ball(pts[i],pts[i+1],2,'#d27587')}
+ }else{
+  ball(290,39,19,'#ffd9a7');ridge(376,160,105,'#44377d',.3);ridge(376,160,70,'#292452',1);
+  for(let [x,y,n] of [[0,112,80],[148,103,80],[298,126,78]]){
+   rect(x,y,n,58,'#1a1a42');rect(x,y,n,5,'#8becbc');rect(x,y+5,n,4,'#429baa');
+   for(let j=0;j<14;j++)rect(x+rand()*(n-4),y+8+rand()*32,3,3,'#353361')
+  }
+  for(let i=0;i<43;i++){
+   const a=i<13?i+16:29-(i-13);
+   if(a<1)continue;
+   rect(188-a,41+i,2*a,1,i<13?'#9affec':'#25bcda');
+   rect(188-a,41+i,a*.62,1,i<13?'#eeffef':'#53f3d8');
+   rect(188+.46*a,41+i,a*.54,1,i<13?'#54fada':'#318af9')
+  }
+  star(169,44,6,'#ffffff');star(225,74,4,'#fffdaa');star(141,65,3,'#fffdaa');
+  rect(42,85,23,24,'#ffa269');rect(38,91,31,14,'#ffc487');rect(45,93,21,10,ink);rect(50,95,3,5,'white');rect(59,95,3,5,'white');
+  rect(46,108,6,4,'#de6762');rect(58,108,6,4,'#de6762')
+ }
+}
+function paintAbout(){
+ const canvas=$('#hills'),w=canvas.width=R(canvas.clientWidth/2),h=canvas.height=R(canvas.clientHeight/2);
+ ctx=canvas.getContext('2d');rand=seed(54);
+ const top=h-96;
+ rect(0,0,w,h,wash(top,h,[[0,'#19244e'],[.43,'#594592'],[.7,'#f99688'],[1,'#edaa91']]));
+ for(let i=0;i<w*.4;i++)star(rand()*w,rand()*h,rand()>.96?1:0,'#b5c4ff5c');
+ const px=R(w*.77);
+ glow(px,h-44,66,'#ffac738f');ball(px,h-44,18,'#ffe0a4');
+ ridge(w,h,67,'#8b598b',2);ridge(w,h,56,'#493d78',1.3);ridge(w,h,42,'#292657',1.8);
+ for(let i=0;i<w;i+=4)tree(i,h,R(6+rand()*18),'#141b3c');
+ rect(0,h-7,w,7,'#101735');rider(R(w*.54),h-7,.65,0)
+}
+
+// Language, navigation and native project reader.
+function locale(value){
+ const key=(value||'').toLowerCase();
+ if(/^zh-(hk|tw|hant|mo|traditional)|^yue|^繁/.test(key))return 1;
+ if(/^zh/.test(key))return 0;
+ if(/^en/.test(key))return 2;
+ return -1
+}
+const query=new URL(location.href);
+let lang=[query.searchParams.get('lang'),read('lang'),navigator.language,'en'].map(locale).find(n=>n>=0);
+const pick=a=>a[lang],t=key=>pick(text[key]);
+const icon=(selector,key)=>$(selector+' use').setAttribute('href','#'+key);
+function label(sel,key){
+ const node=$(sel);node.title=t(key);node.setAttribute('aria-label',node.title)
+}
+function controls(){
+ label('#mode',night?'day':'night');icon('#mode',night?'sun':'night');
+ label('#pause',paused?'play':'pause');icon('#pause',paused?'play':'stop');
+ label('#menu',$('#nav').classList.contains('open')?'close':'menu')
+}
+function toggleMenu(open){
+ $('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',String(open));
+ icon('#menu',open?'x':'stack');controls()
+}
+function card(project,n){
+ const button=document.createElement('button');button.className='card';button.setAttribute('aria-haspopup','dialog');
+ button.innerHTML='<canvas class="art" width="376" height="160" aria-hidden="true"></canvas><span class="titleLine"><span></span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></span><span class="copy"></span><span class="tags"></span>';
+ const art=button.querySelector('canvas');cover(art,n);
+ button.querySelector('.titleLine span').textContent=pick(project.name);button.querySelector('.copy').textContent=pick(project.lead);
+ project.tech.forEach(name=>{const tag=document.createElement('span');tag.textContent=name;button.querySelector('.tags').append(tag)});
+ button.onclick=()=>{
+  const d=$('#case');$('#caseTitle').textContent=pick(project.name);
+  $('#caseArt').getContext('2d').drawImage(art,0,0);
+  $('#caseBody').replaceChildren(...project.detail.map(row=>{let p=document.createElement('p');p.textContent=pick(row);return p}));
+  $('#source').href='https://github.com/WuKe29/'+project.repo;
+  d.showModal();d.scrollTop=0
+ };
+ return button
+}
+function job([date,company,role,description]){
+ const item=document.createElement('article');item.className='job';
+ for(let [tag,str] of [['h3',pick(company)],['time',date],['b',pick(role)],['p',description&&pick(description)]]){
+  if(!str)continue;
+  let node=document.createElement(tag);node.textContent=str;
+  if(tag==='p')node.className='copy';item.append(node)
+ }
+ return item
+}
+function translate(){
+ document.documentElement.lang=languages[lang];document.title=t('title');
+ $('meta[name="description"]').content=t('summary');
+ all('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+ all('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===languages[lang])));
+ $('#grid').replaceChildren(...work.map(card));
+ $('#jobs').replaceChildren(...historyItems.map(job));
+ $('#status').textContent='';
+ label('#copy','copy');label('#close','close');label('#scroll','projects');controls();paintAbout()
+}
+all('[data-lang]').forEach(el=>el.onclick=()=>{
+ lang=languages.indexOf(el.dataset.lang);save('lang',languages[lang]);translate();
+ const url=new URL(location.href);url.searchParams.set('lang',languages[lang]);
+ try{history.replaceState(null,'',url)}catch{}
+});
+$('#mode').onclick=()=>{night=!night;save('sky',night?'night':'sunset');controls();paintSky();frame(elapsed)};
+$('#pause').onclick=()=>{paused=!paused;save('motion',paused?'off':'on');controls();start()};
+$('#menu').addEventListener('keydown',e=>{
+ if(e.key==='Tab'&&!e.shiftKey&&$('#nav').classList.contains('open')){e.preventDefault();$('#nav a').focus()}
+});
+$('#menu').onclick=()=>toggleMenu(!$('#nav').classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('#menu')&&$('#nav').classList.contains('open'))toggleMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){toggleMenu(false);$('#menu').focus()}});
+$('#close').onclick=()=>$('#case').close();
+$('#case').onclick=e=>{
+ const box=e.currentTarget.getBoundingClientRect();
+ if(e.target===e.currentTarget&&(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))e.currentTarget.close()
+};
+let copyTimer;
+$('#copy').onclick=async()=>{
+ clearTimeout(copyTimer);const link=$('.mail a');
+ try{await navigator.clipboard.writeText(link.textContent);icon('#copy','done');$('#status').textContent=t('copied')}
+ catch{const range=new Range();range.selectNodeContents(link);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);$('#status').textContent=t('manual')}
+ copyTimer=setTimeout(()=>{icon('#copy','double');$('#status').textContent=''},2500)
+};
+const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function setClock(){if(document.hidden)return;const now=new Date();$('#clock').textContent=clock.format(now);$('#clock').dateTime=now.toISOString()}
+$('#year').textContent=new Date().getFullYear();
+wordmark();translate();setClock();setInterval(setClock,1000);resize();watch();
+</script>
 </body>
 </html>
