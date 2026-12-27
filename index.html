@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <!--
-  Fitz Wu · 个人主页 | 单文件，无需安装依赖或构建
+  Fitz Wu · 个人主页 | 静态页面，配图存放在 art 和 film 目录
   修改文案请搜索 const text=，每行依次是简体、繁体和英文。
   项目及仓库名在 const work=，工作和教育经历在 const historyItems=。
   切换语言分别使用 ?lang=zh-CN、?lang=zh-HK 或 ?lang=en，也能加上 #projects 等锚点。
@@ -190,8 +190,8 @@ body:has(dialog[open]){overflow:hidden}
 .theme-controls{display:flex;align-items:center;gap:8px;z-index:3}
 #themeSelect{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:8px;max-width:170px;min-height:38px;cursor:pointer}
 #shuffle{border:1px solid var(--rule);border-radius:8px;padding-inline:8px}
-#artLabel{position:absolute;right:7.5%;bottom:83px;color:var(--dim);font-size:11px;letter-spacing:.03em}
-:root[data-theme=pixel] #artLabel,:root[data-theme=minimal] #artLabel{display:none}
+
+
 #insights,#life,#learning,#values{scroll-margin-top:20px}
 .subintro{color:var(--dim);font-size:18px;line-height:1.8;max-width:810px;margin:-20px 0 30px}
 .editorial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -208,11 +208,6 @@ body:has(dialog[open]){overflow:hidden}
 .travel article:nth-child(4)::before{background:linear-gradient(145deg,#d6e3e6,#758994)}
 .travel article h3{font-size:23px;color:white;margin-bottom:5px}.travel article p{color:#e8efef}
 .travelCaption{font-size:14px;color:var(--dim);line-height:1.7;margin:0 0 18px}
-.filmbar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-.filmbar button{border:1px solid var(--rule);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--dim)}
-.filmbar button[aria-pressed=true]{background:var(--coral);color:var(--paper);font-weight:650;border-color:var(--coral)}
-.film-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;list-style:none;padding:0}
-.film-list li{padding:14px 16px;background:var(--paper);font-weight:550;min-height:57px;display:flex;align-items:center;line-height:1.35}
 .journal{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 #values .journal article{padding:34px}
 .flow-title{font-size:19px;margin-top:26px}
@@ -220,12 +215,239 @@ body:has(dialog[open]){overflow:hidden}
 .architecture span{border:1px solid var(--rule);border-radius:7px;padding:8px;font-size:13px}
 :root[data-theme=minimal] .editorial article,:root[data-theme=minimal] .journal article{background:#ffffff70;border-radius:3px}
 :root[data-theme=space] .editorial article,:root[data-theme=space] .journal article{background:#101b2e;border-color:#7299d12e}
-@media(max-width:810px){.realname{font-size:clamp(69px,16vw,115px)!important}.editorial,.journal{grid-template-columns:1fr}.film-list{grid-template-columns:repeat(2,minmax(0,1fr))}.subintro{font-size:16px;margin-top:-10px}.travel article{padding:18px;min-height:150px}.theme-controls{gap:5px}.location time{display:none}#themeSelect{max-width:118px;font-size:12px;padding:6px}#artLabel{right:6%;bottom:65px}.life-heading{margin-top:35px}:root[data-theme=minimal] #home{min-height:580px;max-height:850px}:root:not([data-theme=pixel]) .about{padding-bottom:36px}}
-@media(max-width:380px){.film-list{grid-template-columns:1fr}.travel{grid-template-columns:1fr}.location .icon{display:none}.theme-controls #pause{display:none}}
+@media(max-width:810px){.realname{font-size:clamp(69px,16vw,115px)!important}.editorial,.journal{grid-template-columns:1fr}.subintro{font-size:16px;margin-top:-10px}.travel article{padding:18px;min-height:150px}.theme-controls{gap:5px}.location time{display:none}#themeSelect{max-width:118px;font-size:12px;padding:6px}.life-heading{margin-top:35px}:root[data-theme=minimal] #home{min-height:580px;max-height:850px}:root:not([data-theme=pixel]) .about{padding-bottom:36px}}
+@media(max-width:380px){.travel{grid-template-columns:1fr}.location .icon{display:none}.theme-controls #pause{display:none}}
+
+/* Full-bleed photo studies. The animated pixel ride keeps its own palette. */
+:root[data-theme=nature]{--paper:#101714;--ink:#f7f5ee;--coral:#e6d7b5;--dim:#bec6be}
+:root[data-theme=space]{--paper:#090e16;--coral:#d1e6fa}
+:root[data-theme=minimal]{--paper:#f4f6f5;--ink:#13262b;--dim:#536469;--coral:#214b55}
+:root:not([data-theme=pixel]) #home{background:var(--paper);--glass:#1019183d;--edge:#ffffff52;--foreground:#fafaf6;--button:#fafaf6;--onButton:#111916}
+:root:not([data-theme=pixel]) #alternate{object-fit:cover;object-position:61% 60%}
+:root[data-theme=nature] .shade{background:linear-gradient(90deg,#06120f91,transparent 65%),linear-gradient(#08120f57,transparent 24%,transparent 69%,#101714bf)}
+:root[data-theme=space] .shade{background:linear-gradient(90deg,#0104107d,transparent 69%),linear-gradient(0deg,#070d18ce,transparent 28%)}
+:root[data-theme=minimal] #home{--glass:#ffffffe0;--foreground:#13262b;--edge:#13262b44;--button:#14272d;--onButton:#fff}
+:root[data-theme=minimal] #alternate{object-position:60% 53%}
+:root[data-theme=minimal] .shade{display:block;background:linear-gradient(90deg,#f5f8f9f5,#f5f8f9d1 32%,#f5f8f924 75%),linear-gradient(180deg,#f7f9fa9c,transparent 36%)}
+:root:not([data-theme=pixel]) #home .intro{top:48%}
+:root:not([data-theme=pixel]) .realname{letter-spacing:-.055em;font-size:clamp(94px,11.5vw,172px);line-height:1.05;white-space:nowrap}
+:root[data-theme=nature] .realname{letter-spacing:-.046em;font-weight:400}
+:root[data-theme=space] .realname{font-weight:350;letter-spacing:-.045em}
+:root:not([data-theme=pixel]) .salute{font-size:clamp(16px,1.3vw,21px);margin-bottom:12px;letter-spacing:.12em}
+:root:not([data-theme=pixel]) .spark{width:34px;height:1px;border-radius:0;background:currentColor}
+:root:not([data-theme=pixel]) .bio{margin-top:21px;font-size:clamp(17px,1.42vw,22px);font-weight:450;color:var(--foreground)}
+:root:not([data-theme=pixel]) .brand{letter-spacing:-.045em;font-family:Georgia,serif;font-size:25px;font-weight:500}
+:root:not([data-theme=pixel]) .btn{border-radius:100px}
+:root:not([data-theme=pixel]) #home .btn{background:var(--glass);color:var(--foreground);border:1px solid var(--edge);backdrop-filter:blur(14px);font-weight:550;font-size:15px}
+:root:not([data-theme=pixel]) #home .btn.hot{background:var(--button);border-color:var(--button);color:var(--onButton)}
+:root:not([data-theme=pixel]) nav a:after{background:none}
+:root:not([data-theme=pixel]) nav a:hover:after{width:70%;height:1px;background:currentColor}
+:root:not([data-theme=pixel]) .bottom{color:var(--foreground)}
+:root:not([data-theme=pixel]) .lang button{color:var(--foreground)}
+:root:not([data-theme=pixel]) .lang button[aria-pressed=true]{background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge);border-radius:50%}
+:root:not([data-theme=pixel]) #scroll svg{display:none}
+:root:not([data-theme=pixel]) #scroll:before{content:'';display:block;width:13px;height:13px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.theme-controls{gap:9px}
+.theme-pick{position:relative;display:flex;align-items:center}
+#themeSelect,.theme-controls #shuffle,.theme-controls #pause{border:1px solid var(--edge,#ffffff59);border-radius:30px;background:var(--glass,#0b102562);backdrop-filter:blur(18px);height:42px;min-width:42px;color:var(--foreground,inherit)}
+#themeSelect{appearance:none;-webkit-appearance:none;padding:0 36px 0 18px;font-weight:500;max-width:none;font-size:14px}
+#themeSelect option{color:var(--ink);background:var(--paper)}
+.theme-pick .icon{width:16px;position:absolute;right:12px;pointer-events:none;transform:rotate(90deg)}
+#shuffle .icon{width:18px}
+:root:not([data-theme=pixel]) .about{background:linear-gradient(90deg,#0b1925c7,transparent 98%),linear-gradient(0deg,#0a151c63,transparent),url(art/m5.webp) center 58%/cover;border:none;padding:clamp(50px,8vw,125px) 6%}
+:root:not([data-theme=pixel]) .about h2,:root:not([data-theme=pixel]) .about p.story{color:#fff}
+:root:not([data-theme=pixel]) .about p.story{max-width:490px}
+:root:not([data-theme=pixel]) .content h2:before{display:none}
+.travel{display:grid;grid-template-columns:1fr 1fr;gap:0 5%;counter-reset:place}
+.travel article{border:0;border-top:1px solid var(--rule);border-radius:0;background:none;padding:23px 0 24px 48px;min-height:0;display:block;counter-increment:place}
+.travel article::after{content:none}
+#trips article::before{content:counter(place,decimal-leading-zero);background:none;top:28px;font:14px var(--mono);color:var(--coral)}
+.travel article h3{color:var(--ink);font-size:20px}.travel article p{color:var(--dim)}
+.photoSources{display:flex;gap:9px;justify-content:flex-end;color:var(--dim);font-size:12px;line-height:1.5;margin-top:22px;flex-wrap:wrap}.photoSources a:hover{text-decoration:underline}
+@media(min-width:811px) and (max-width:1050px){
+ .top nav,.top nav:lang(en){gap:14px;font-size:13px;left:48%}
+ .brand svg{width:30px}.top .brand{gap:5px;font-size:17px}
+ .tools{gap:8px}.lang button{min-width:28px}.lang{gap:1px}#mode:before{display:none}
+}
+@media(max-width:810px),(max-aspect-ratio:4/5){
+ :root:not([data-theme=pixel]) #home{min-height:580px;max-height:1200px}
+ :root:not([data-theme=pixel]) #home .intro{top:24%;transform:none}
+ :root:not([data-theme=pixel]) #home .realname{font-size:clamp(63px,19vw,125px)!important}
+ :root:not([data-theme=pixel]) .bio{font-size:17px;margin-top:16px}
+ :root:not([data-theme=pixel]) .salute{margin-bottom:8px}
+ :root:not([data-theme=pixel]) #home .brand{font-size:22px}
+ :root:not([data-theme=pixel]) #alternate{object-position:70% 50%}
+ :root[data-theme=nature] .shade{background:linear-gradient(125deg,#0c160f99,transparent 73%),linear-gradient(0deg,#09110ec2,transparent 28%)}
+ :root[data-theme=minimal] .shade{background:linear-gradient(175deg,#f8fafbf0,#f4f9fac9 43%,transparent 76%)}
+ :root[data-theme=minimal] #home .location,:root[data-theme=minimal] #home .location svg{color:white}
+ :root[data-theme=space] #alternate{object-position:54% 50%}
+ :root[data-theme=space] .shade{background:linear-gradient(#04081224,#06091966 53%,transparent 72%,#060919ab)}
+ .top nav.open:lang(en){left:0}
+ .theme-controls{gap:6px}#themeSelect{font-size:12px;padding-left:13px;padding-right:28px}
+ .theme-pick .icon{right:8px}
+ .travel{grid-template-columns:1fr}
+ .theme-controls #pause{display:grid}
+ .photoSources{justify-content:flex-start}
+}
+@media(max-width:480px){
+ .bottom .location{font-size:12px;gap:4px}.location:lang(en) .icon{display:none}
+ .theme-controls #shuffle,.theme-controls #pause{width:37px;height:37px;min-width:37px}
+ #themeSelect{height:38px}
+ .top .tools{gap:4px}.lang{gap:0}
+ #home .actions{gap:10px}#home .actions .btn{padding:0 17px;gap:8px}
+}
+@media(max-width:370px){#home .actions .btn{padding:0 12px;font-size:13px}.bottom .location{font-size:11px}.location:lang(en){max-width:77px}.top .brand svg{display:none}.lang button{min-width:28px}}
+:root[data-theme=minimal] #name .realname{font-weight:550;letter-spacing:-.018em}
+:root[data-theme=space] #name .realname{font-weight:400;letter-spacing:-.035em}
+:root[data-theme=minimal] .bottom .location time{color:var(--ink)}
+@media(max-width:810px),(max-aspect-ratio:4/5){
+ :root:not([data-theme=pixel]) .lang button{width:34px;height:34px}
+ :root[data-theme=nature] .shade{background:linear-gradient(125deg,#07130cb8,transparent 79%),linear-gradient(0deg,#09110ec2,transparent 28%)}
+}
+/* A dark screening room in every theme */
+#films,#filmReader{color-scheme:dark;--gold:#dec6a1;--fog:#a9afb8;--line:#ffffff28;--chalk:#faf7f1;color:var(--chalk);background:#0d0f13}
+#films{margin:clamp(62px,7.5vw,115px) auto 0;padding:clamp(36px,4.2vw,76px) 0 clamp(48px,6vw,94px);border-block:1px solid #ffffff12}
+.cinemaHead,.sheetNav,.footShelf,#catalogBar,.switcher,.featureMeta,.upLink,.lookup,.circle,#openFeature,#moreFilms,#filmSource{display:flex;align-items:center}
+.cinemaHead,.footShelf,#catalogBar,.sheetNav{justify-content:space-between}
+.cinemaHead{align-items:flex-end;margin-bottom:clamp(22px,2.3vw,35px);gap:10px}
+.imprint,#slideNumber,.ticketMeta,#matches,#filmPosition,.featureMeta{font-variant-numeric:tabular-nums}
+.imprint{display:block;letter-spacing:.2em;font:500 11px/1.5 var(--mono);letter-spacing:.18em;color:var(--gold)}
+#shelfTitle{font-weight:500;font-size:clamp(32px,3.25vw,50px);line-height:1.22;letter-spacing:.035em;margin-top:8px}
+#shelfTitle:lang(en),#featureTitle:lang(en),#filmName:lang(en){font-family:Georgia,'Times New Roman',serif;letter-spacing:-.035em}
+.upLink{gap:8px;font-size:13px;color:var(--fog);padding-block:6px}.upLink .icon{width:16px}
+#marquee{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;min-height:335px;aspect-ratio:3/1;display:flex;align-items:center;background:#15191f;touch-action:pan-y pinch-zoom}
+#still,#marquee:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover}
+#marquee:after{content:'';z-index:-1;background:linear-gradient(90deg,#05070bf0 0%,#080a10ad 28%,#0607101a 64%,transparent),linear-gradient(0deg,#0506098a,transparent 34%);box-shadow:inset 0 0 0 1px #ffffff18;border-radius:inherit}
+.featureText{padding:32px 5.5%;max-width:73%}
+.featureMeta{gap:14px;color:#e1dbd1;font-size:14px;letter-spacing:.025em}
+#featureYear{border-right:1px solid #ffffff73;padding-right:14px;line-height:1;color:var(--gold);font-family:var(--mono)}
+#featureTitle{font-size:clamp(39px,4.5vw,74px);line-height:1.2;letter-spacing:.035em;font-weight:550;margin:15px 0 6px;text-wrap:balance}
+#featureTitle:lang(en){font-size:clamp(38px,4.5vw,69px);font-weight:400}
+#featureAlt,#secondName{font:italic clamp(19px,1.65vw,28px)/1.25 Georgia,serif;color:#eeebe4d9}
+#featureAlt:lang(en),#secondName:lang(en){font-family:inherit;font-weight:400;font-style:normal;font-size:17px;line-height:1.4;letter-spacing:.12em}
+#openFeature,#filmSource,#moreFilms,#clearFilms{font-size:14px;font-weight:500;gap:11px}
+#openFeature{margin-top:clamp(20px,2.8vw,47px);padding:9px 0;border-bottom:1px solid #faf7f1a3}
+#openFeature svg{width:19px;transition:transform .25s}
+#openFeature:hover svg{transform:translateX(5px)}
+.switcher{position:absolute;right:3.6%;bottom:9%;gap:11px}
+.circle{width:43px;height:43px;justify-content:center;border-radius:50%;border:1px solid #ffffff6b;background:#10151d4d;backdrop-filter:blur(12px);transition:color .22s,background .22s}
+.circle:hover,.circle:focus-visible{color:#171a1c;background:var(--chalk)}
+.circle:disabled{opacity:.35;pointer-events:none}
+#slideNumber,#filmPosition,#matches{font:13px var(--mono);letter-spacing:.06em}
+#slideNumber{margin-right:12px;text-shadow:0 1px 6px #000}
+#catalogBar{gap:14px;margin:30px 0 25px;border-bottom:1px solid var(--line);scroll-margin-top:22px}
+#filmbar{display:flex;gap:clamp(16px,2.1vw,35px);color:#a9abb1}
+#filmbar button{position:relative;min-height:55px;line-height:1.3;font-size:15px}
+#filmbar button[aria-pressed=true]{color:var(--chalk);font-weight:600}
+#filmbar button[aria-pressed=true]:after{position:absolute;content:'';bottom:-1px;left:0;right:0;height:2px;background:var(--gold)}
+#filmbar button:hover,.upLink:hover,#openFeature:hover,#moreFilms:hover,.rights a:hover,#filmSource:hover,#clearFilms{color:var(--gold)}
+.lookup{gap:9px;color:var(--fog);padding:0 12px;border:1px solid var(--line);border-radius:30px;background:#ffffff07;margin-bottom:6px}
+.lookup svg{width:17px}
+.lookup input{height:35px;background:none;border:0;color:var(--chalk);font:inherit;font-size:13px;outline:none;min-width:0;width:158px}
+.lookup input::placeholder{color:#abb1ba}.lookup:focus-within{border-color:var(--gold)}
+#filmList{padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px clamp(14px,1.65vw,25px)}
+.ticket{display:block;width:100%;text-align:left;border-radius:8px}
+.poster{display:block;position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:7px;background:#1d2127;isolation:isolate;box-shadow:0 6px 16px #0003;transition:transform .32s}
+.poster:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff1c;border-radius:inherit}
+.poster img,.oneSheet img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.go{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;background:var(--chalk);color:#141619;border-radius:50%;width:35px;height:35px;opacity:0;transform:translateY(6px);transition:opacity .26s,transform .26s}
+@media(hover:hover){
+ .ticket:hover .poster{transform:translateY(-5px)}
+ .ticket:hover img{transform:scale(1.045)}
+ .ticket:hover .go{opacity:1;transform:none}
+}
+.ticket:focus-visible .go{opacity:1;transform:none}
+.ticket strong{display:block;font-weight:550;font-size:16px;line-height:1.4;margin:13px 0 5px;text-wrap:pretty}
+.ticketMeta{display:block;color:var(--fog);font-size:12px;line-height:1.5}
+.ticketMeta:lang(en){font-size:12px}
+.footShelf{padding:20px 0 12px;margin-top:35px;border-top:1px solid var(--line);gap:15px;color:var(--fog)}
+#moreFilms{min-height:40px;color:var(--chalk)}#moreFilms svg{width:16px}
+.rights{color:#9b9fa6;font-size:12px;line-height:1.8}.rights a{text-decoration:underline;text-underline-offset:3px}
+#offstage{padding-top:25px}
+#filmReader{width:min(90%,730px);padding:0;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 80px #0009;touch-action:pan-y pinch-zoom}
+#filmReader::backdrop{background:#050810d6;backdrop-filter:blur(15px)}
+#filmClose{position:absolute;right:18px;top:18px;width:37px;height:37px;z-index:2}
+.frame{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:6%;padding:38px}
+.oneSheet{border-radius:7px;overflow:hidden;aspect-ratio:2/3;box-shadow:0 20px 40px #0007}
+#filmName{font-weight:500;line-height:1.22;font-size:clamp(26px,3.3vw,43px);margin:14px 0 8px;letter-spacing:0;text-wrap:balance}
+#secondName{font-size:20px;color:#dad8d3}
+.sheetCopy{padding-block:24px 5px}
+#genre{letter-spacing:.05em;font-size:13px}
+#credit{font-size:14px;color:var(--fog);line-height:1.65;margin:24px 0}
+#filmSource{width:fit-content;gap:6px;border-bottom:1px solid #ffffff59;padding-bottom:4px;font-size:14px}
+#filmSource svg{width:16px}
+.sheetNav{margin:0 38px;padding:16px 0;border-top:1px solid var(--line)}
+.sheetNav button{width:36px;height:36px;border-color:var(--line)}
+@media(max-width:1160px){
+ #filmList{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #catalogBar:lang(en){align-items:stretch;flex-direction:column-reverse;gap:0}
+ .lookup:lang(en){width:fit-content}
+ #filmbar:lang(en){justify-content:space-between}
+}
+@media(max-width:920px){
+ #catalogBar{flex-direction:column-reverse;align-items:stretch;gap:0;margin:22px 0}
+ .lookup,.lookup:lang(en){width:100%;min-height:41px}.lookup input{width:100%}
+ #filmbar{justify-content:space-between;flex-wrap:wrap;row-gap:2px;column-gap:18px}
+ #filmbar button{font-size:14px;min-height:42px}
+ #marquee{min-height:325px}
+}
+@media(max-width:740px){
+ #filmList{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 14px}
+ .frame{padding:28px 23px}.sheetNav{margin:0 23px}
+ #catalogBar{border-bottom:0;margin-bottom:17px}#filmbar,#filmbar:lang(en){justify-content:flex-start;padding-top:6px}
+ #filmbar button{min-height:36px;font-size:13px}
+ #filmbar button[aria-pressed=true]:after{bottom:1px}
+ .featureText{max-width:100%}
+ .switcher{bottom:24px}
+ #slideNumber{display:none}
+ .ticket strong{font-size:15px}
+ .upLink{font-size:12px}
+}
+@media(max-width:560px){
+ #marquee{aspect-ratio:4/5;align-items:flex-end;min-height:365px;max-height:475px;width:100%}
+ #marquee:after{background:linear-gradient(0deg,#05070bf5,#070a10c2 24%,transparent 68%)}
+ #still{height:76%}
+ .featureText{padding:25px 20px;width:100%}
+ .featureMeta{font-size:12px;gap:10px}
+ #featureTitle,#featureTitle:lang(en){font-size:clamp(29px,8.5vw,39px);margin:10px 0 3px}
+ #featureAlt{font-size:18px}
+ #openFeature{font-size:13px;margin-top:18px}
+ .switcher{right:18px;gap:9px}
+ .circle{width:38px;height:38px}
+ #filmList{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ticketMeta{font-size:11px}
+ .frame{display:flex;flex-direction:column;gap:0;padding:22px}
+ .oneSheet{width:clamp(126px,26svh,224px);margin-bottom:20px}
+ .sheetCopy{padding:0;text-align:center}
+ #filmName{font-size:26px;margin:7px 0 4px}
+ #credit{margin:10px 0;font-size:13px}#filmSource{margin:auto;font-size:13px}
+ #secondName{font-size:18px}
+ .imprint{font-size:10px}.sheetNav{padding:12px 0}
+ #filmClose{top:12px;right:12px}
+}
+#marquee{background:#080a0e}
+#still{display:block}
+#filmbar button:focus-visible{outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ #still.reveal{animation:revealStill .48s ease-out}
+ #filmReader[open] .frame{animation:revealStill .28s ease-out}
+ @keyframes revealStill{from{opacity:.35;transform:scale(1.015)}to{opacity:1;transform:none}}
+}
+@media(max-width:560px){
+ #still{height:82%;mask-image:linear-gradient(black 56%,transparent 99%)}
+ #marquee:after{background:linear-gradient(0deg,#080a0e 0%,#080a0e99 30%,transparent 62%);box-shadow:inset 0 0 0 1px #ffffff21}
+ #filmbar,#filmbar:lang(en){display:grid;grid-template-columns:repeat(3,1fr);column-gap:6px;row-gap:0}
+ #filmbar button{text-align:center;font-size:13px;border-bottom:1px solid #ffffff12;padding:5px 0}
+ #filmbar button[aria-pressed=true]:after{bottom:-1px}
+ #filmbar button:lang(en){font-size:12px}
+ .lookup input{font-size:16px}
+ .lookup input::placeholder{font-size:13px}
+}
 
 </style>
 <noscript><style>nav,.tools,#pause,#copy,.content h2:before,#experience,#about{display:none}.grid{display:none}#projects noscript a{color:var(--coral);display:block;padding:12px 0}#home{background:linear-gradient(#181f4c,#583e82 56%,#ba6c83 75%,#0b1025)}</style></noscript>
 </head>
+
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
  <defs>
@@ -242,11 +464,16 @@ body:has(dialog[open]){overflow:hidden}
  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m-14 0L19 5"/></symbol>
  <symbol id="double" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V5a2 2 0 0 1 2-2h11v1"/></symbol>
  <symbol id="done" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
- </defs>
+ <symbol id="forward" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+ <symbol id="random" viewBox="0 0 24 24"><path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c1.8 0 3.5-1.6 5-3.5M14 9c1.5-2 2.5-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+ <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+</defs>
 </svg>
 <main>
 <section id="home" aria-labelledby="name">
- <canvas id="alternate" aria-hidden="true"></canvas><canvas id="scene" aria-hidden="true"></canvas><div class="shade"></div>
+ <img id="alternate" alt="" fetchpriority="high"><canvas id="scene" aria-hidden="true"></canvas><div class="shade"></div>
  <header>
   <div class="wrap top">
    <a href="#home" class="brand row" aria-label="Fitz Wu">
@@ -259,7 +486,7 @@ body:has(dialog[open]){overflow:hidden}
     </svg>Fitz Wu
    </a>
    <nav id="nav">
-    <a href="#home" data-i="home">首页</a><a href="#projects" data-i="projects">项目</a><a href="#experience" data-i="experience">经历</a><a href="#insights">AI</a><a href="#about" data-i="about">关于我</a><a href="#contact" data-i="contact">联系</a>
+    <a href="#projects" data-i="projects">项目</a><a href="#experience" data-i="experience">经历</a><a href="#insights">AI</a><a href="#about" data-i="about">关于我</a><a href="#films" data-i="filmsNav">电影</a><a href="#contact" data-i="contact">联系</a>
    </nav>
    <div class="tools row">
     <div class="lang row" role="group" aria-label="语言 / 語言 / Language"><button lang="zh-CN" data-lang="zh-CN" title="简体中文" aria-label="简体中文">简</button><button lang="zh-HK" data-lang="zh-HK" title="繁體中文" aria-label="繁體中文">繁</button><button lang="en" data-lang="en" title="English" aria-label="English">EN</button></div>
@@ -280,8 +507,8 @@ body:has(dialog[open]){overflow:hidden}
  <div class="wrap bottom row">
   <div class="location row"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-i="place">深圳 / 香港</span><time id="clock"></time></div>
   <a href="#projects" id="scroll" class="scroll" aria-label="项目"><svg viewBox="0 0 11 9" fill="currentColor" aria-hidden="true"><path d="M0 0h2v1h2v1h3V1h2V0h2v2H9v1H7v1H4V3H2V2H0zM0 5h2v1h2v1h3V6h2V5h2v2H9v1H7v1H4V8H2V7H0z"/></svg></a>
-  <div class="theme-controls"><select id="themeSelect" aria-label="视觉主题"></select><button id="shuffle" class="ctrl" aria-label="随机主题">↻</button><button class="ctrl" id="pause" aria-label="暂停"><svg aria-hidden="true" class="icon"><use href="#stop"/></svg></button></div>
- </div><span id="artLabel" data-i="illustration"></span>
+  <div class="theme-controls"><div class="theme-pick"><select id="themeSelect" aria-label="视觉主题"></select><svg class="icon" aria-hidden="true"><use href="#next"/></svg></div><button id="shuffle" class="ctrl" aria-label="随机主题"><svg class="icon" aria-hidden="true"><use href="#random"/></svg></button><button class="ctrl" id="pause" aria-label="暂停"><svg aria-hidden="true" class="icon"><use href="#stop"/></svg></button></div>
+ </div>
 </section>
 <div class="wrap">
  <section id="projects" class="content"><h2 data-i="selected">精选项目</h2><div class="grid" id="grid"></div>
@@ -298,10 +525,45 @@ body:has(dialog[open]){overflow:hidden}
  </section>
  <section id="life" class="content">
   <h2 data-i="outdoors">骑行、徒步与旅行</h2>
-  <p data-i="road" class="subintro"></p>
+
   <h3 data-i="travelHeading" class="life-heading">旅途记忆</h3><p data-i="travelNote" class="travelCaption"></p><div id="trips" class="travel"></div>
-  <h3 data-i="filmHeading" class="life-heading" id="films">电影收藏馆</h3>
-  <p class="travelCaption" data-i="filmNote"></p><div id="filmbar" class="filmbar" role="group" aria-label="Film categories"></div><ul id="filmList" class="film-list"></ul>
+ </section>
+</div>
+<section id="films" aria-labelledby="shelfTitle">
+ <div class="wrap">
+  <div class="cinemaHead">
+   <div><span class="imprint">FITZ &nbsp;/&nbsp; CINÉMATHÈQUE</span><h2 id="shelfTitle" data-i="filmHeading">电影收藏馆</h2></div>
+   <a class="upLink" href="#home"><span data-i="back"></span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+  </div>
+  <div id="marquee" role="region" aria-label="Spotlight">
+   <img id="still" loading="lazy" alt="" width="1240" height="698">
+   <div class="featureText" aria-live="polite">
+    <div class="featureMeta"><span id="featureYear"></span><span id="featureDirector"></span></div>
+    <h3 id="featureTitle"></h3>
+    <p id="featureAlt"></p>
+    <button id="openFeature" aria-haspopup="dialog"><span data-i="detailFilm"></span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button>
+   </div>
+   <div class="switcher">
+    <span id="slideNumber" aria-hidden="true"></span>
+    <button id="prevSlide" class="circle"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button>
+    <button id="nextSlide" class="circle"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+   </div>
+  </div>
+  <div id="catalogBar">
+   <div id="filmbar" role="group"></div>
+   <label class="lookup"><svg class="icon" aria-hidden="true"><use href="#lens"/></svg><input id="filmQuery" type="search" autocomplete="off" spellcheck="false"></label>
+  </div>
+  <ul id="filmList"></ul>
+  <div class="footShelf">
+   <output id="matches" aria-live="polite"></output>
+   <button id="moreFilms"><span></span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+   <button id="clearFilms" data-i="resetFilms" hidden></button>
+  </div>
+  <p class="rights"><span data-i="filmNote"></span> <span data-i="imageSource"></span> <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a> · <a href="https://images.metahub.space/poster/small/tt1883092/img" target="_blank" rel="noopener">Cinemeta</a></p>
+ </div>
+</section>
+<div class="wrap">
+ <section id="offstage">
   <h3 data-i="musicCoffee" class="life-heading">音乐与咖啡</h3>
   <div class="journal"><article><h3 data-i="musicHeading"></h3><p data-i="musicBody"></p></article><article><h3 data-i="coffeeHeading"></h3><p data-i="coffeeBody"></p></article></div>
  </section>
@@ -313,11 +575,34 @@ body:has(dialog[open]){overflow:hidden}
  <h2 data-i="talk">聊聊你的想法</h2>
  <div class="mail"><a href="mailto:kewu2@ln.hk">kewu2@ln.hk</a><button id="copy" class="ctrl" aria-label="复制邮箱"><svg class="icon" aria-hidden="true"><use href="#double"/></svg></button><span id="status" role="status"></span></div>
  <div class="links"><span>© <span id="year">2026</span> Fitz Wu</span><a href="https://github.com/WuKe29" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a href="https://www.linkedin.com/in/wu-ke-451a01404/" target="_blank" rel="noopener">LinkedIn<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a href="#home"><span data-i="back">回到顶部</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></div>
+<div class="photoSources"><span data-i="photoCredit"></span>
+<a href="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1500" target="_blank" rel="noopener">Unsplash 01</a>
+<a href="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1500" target="_blank" rel="noopener">02</a>
+<a href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1500" target="_blank" rel="noopener">03</a>
+<a href="https://images.nasa.gov/details/iss072e659771" target="_blank" rel="noopener">NASA / ISS</a></div>
 </footer>
 <dialog id="case" aria-labelledby="caseTitle">
  <button class="ctrl" id="close" autofocus aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
  <canvas id="caseArt" class="art" width="376" height="160" aria-hidden="true"></canvas>
  <div class="detail"><h2 id="caseTitle"></h2><div id="caseBody"></div><a class="btn hot" id="source" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span data-i="source">查看源码</span></a></div>
+</dialog>
+<dialog id="filmReader" aria-labelledby="filmName">
+ <button id="filmClose" class="circle" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+ <div class="frame">
+  <div class="oneSheet"><img id="largePoster" alt=""></div>
+  <div class="sheetCopy">
+   <p class="imprint" id="genre"></p>
+   <h2 id="filmName"></h2>
+   <p id="secondName"></p>
+   <p id="credit"></p>
+   <a id="filmSource" target="_blank" rel="noopener"><span data-i="filmLink"></span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+  </div>
+ </div>
+ <div class="sheetNav">
+  <button id="prevFilm" class="circle"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button>
+  <span id="filmPosition"></span>
+  <button id="nextFilm" class="circle"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+ </div>
 </dialog>
 <script>
 'use strict';
@@ -326,6 +611,7 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const read=(key)=>{try{return localStorage.getItem('fitz-'+key)}catch{return null}};
 const save=(key,value)=>{try{localStorage.setItem('fitz-'+key,value)}catch{}};
 let night=read('sky')==='night',paused=motion.matches||read('motion')==='off';
+
 
 // Copy deck. Each row contains Simplified Chinese, Traditional Chinese and English.
 const languages=['zh-CN','zh-HK','en'];
@@ -383,6 +669,7 @@ const historyItems=[
  ['2025.09 – 2026.11',['岭南大学（香港）','嶺南大學（香港）','Lingnan University, Hong Kong'],['人工智能与商业分析理学硕士 · Distinction','人工智能與商業分析理學碩士 · Distinction','MSc in Artificial Intelligence and Business Analytics, Distinction']],
  ['2020.09 – 2024.07',['中南林业科技大学','中南林業科技大學','Central South University of Forestry and Technology'],['计算机科学与技术工学学士','計算機科學與技術工學學士','BEng in Computer Science and Technology']]
 ];
+
 // Personal interests — each row: Simplified, Traditional, English.
 Object.assign(text,{
  themeLabel:['视觉主题','視覺主題','Visual theme'],
@@ -410,7 +697,6 @@ Object.assign(text,{
  noteHeading:['生活感悟','生活感悟','Notes on living'],
  noteBody:['希望生活里始终有运动、学习和爱好：可以走进山野，也可以安静地弹琴、冲一杯咖啡。','希望生活裏始終有運動、學習和愛好：可以走進山野，也可以安靜地彈琴、沖一杯咖啡。','I hope to always make space for movement, learning and hobbies: heading for the hills, quietly playing guitar, or making a cup of coffee.'],
  architecture:['技术架构','技術架構','Architecture'],
- illustration:['主题插画，非本人摄影','主題插畫，非本人攝影','Theme illustration, not my photography'],
 });
 const insights=[
  [['个人智能体','個人智能體','Personal agents'],['如何设计记忆、工具、插件和权限边界，让助手真正能在日常生活里发挥作用？','如何設計記憶、工具、插件和權限界線，讓助理真正在日常生活裏發揮作用？','How can memory, tools, plugins and permission boundaries make an assistant useful in everyday life?']],
@@ -494,6 +780,7 @@ const architecture=[
  [['环境状态','環境狀態','Environment state'],['Dueling DQN','Dueling DQN','Dueling DQN'],['动作与奖励','動作與獎勵','Action & reward'],['经验回放与训练','經驗回放與訓練','Replay & training']]
 ];
 
+
 // Draw the name as hand-set pixel letters with a warm highlight and violet depth.
 function wordmark(){
  const glyphs=[
@@ -511,6 +798,7 @@ function wordmark(){
  });
  $('#word').innerHTML='<svg viewBox="0 0 '+x+' 10.4" shape-rendering="crispEdges"><path fill="#d5bce2" transform="translate(0 .38)" d="'+d+'"/><path fill="currentColor" d="'+d+'"/></svg>'
 }
+
 
 // Original pixel landscape. Static layers are cached. Only the rider, water and stars move.
 const scene=$('#scene'),screen2d=scene.getContext('2d',{alpha:false}),back=document.createElement('canvas');
@@ -698,6 +986,7 @@ function tree(x,y,h,c){
  }
 }
 
+
 // Side-on road bike. Each knee follows a two-link joint from hip to pedal.
 function rider(mx,my,scale,t){
  const X=x=>R(mx+x*scale),Y=y=>R(my+y*scale);
@@ -807,6 +1096,7 @@ function watch(){
  let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{resize();paintAbout()},90)})
 }
 
+
 // Miniatures for the four projects.
 function cover(canvas,no){
  ctx=canvas.getContext('2d');rand=seed(987+no);
@@ -892,6 +1182,7 @@ function paintAbout(){
  for(let i=0;i<w;i+=4)tree(i,h,R(6+rand()*18),'#141b3c');
  rect(0,h-7,w,7,'#101735');rider(R(w*.54),h-7,.65,0)
 }
+
 
 // Language, navigation and native project reader.
 function locale(value){
@@ -982,7 +1273,8 @@ $('#year').textContent=new Date().getFullYear();
 const themes=['nature','pixel','minimal','space'];
 let theme=themes.includes(query.searchParams.get('theme'))?query.searchParams.get('theme'):themes[Math.floor(Math.random()*4)];
 function setTheme(next,explicit=true){
- theme=next;document.documentElement.dataset.theme=theme;$('#themeSelect').value=theme;
+ theme=next;document.documentElement.dataset.theme=theme;
+ $('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();$('#themeSelect').value=theme;
  if(explicit){const url=new URL(location.href);url.searchParams.set('theme',theme);history.replaceState(null,'',url)}
  if(theme==='pixel'){resize();paintAbout();start()}else paintAlternative();
 }
@@ -991,40 +1283,167 @@ function renderThemeLabels(){
  $('#themeSelect').setAttribute('aria-label',t('themeLabel'));label('#shuffle','random');
 }
 function paintAlternative(){
- if(theme==='pixel')return;
- const c=$('#alternate'),w=c.width=Math.max(1,Math.min(1600,Math.round(c.clientWidth*1.2))),h=c.height=Math.max(1,Math.min(1200,Math.round(c.clientHeight*1.2))),g=c.getContext('2d');
- if(theme==='minimal'){
-  g.fillStyle='#f4f2eb';g.fillRect(0,0,w,h);
-  const x=w*.77,y=h*.53,r=Math.min(w,h)*.32;
-  g.strokeStyle='#dce1d4';g.lineWidth=1.2;
-  for(let i=1;i<11;i++){g.beginPath();g.ellipse(x,y,r+i*13,r*.66+i*11,-.36,0,Math.PI*2);g.stroke()}
-  g.fillStyle='#718f79';g.beginPath();g.arc(x,y,r*.22,0,Math.PI*2);g.fill();return
- }
- let seed=571;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
- if(theme==='space'){
-  let bg=g.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#080b17');bg.addColorStop(.55,'#192039');bg.addColorStop(1,'#070e20');g.fillStyle=bg;g.fillRect(0,0,w,h);
-  for(let i=0;i<1200;i++){let x=rnd()*w,y=rnd()*h,r=rnd()>.98?1.6:.5+rnd()*.5;g.fillStyle='rgba(204,225,255,'+(.15+rnd()*.65)+')';g.beginPath();g.arc(x,y,r,0,7);g.fill()}
-  const x=w*.76,y=h*.49,r=Math.min(w,h)*.23;
-  for(let i=0;i<7;i++){let a=g.createRadialGradient(x,y,r*.65,x,y,r*2.1);a.addColorStop(0,'#00000000');a.addColorStop(.40,'#7189e52b');a.addColorStop(.7,'#577fc811');a.addColorStop(1,'#00000000');g.fillStyle=a;g.fillRect(0,0,w,h)}
-  let glow=g.createRadialGradient(x-r*.35,y-r*.36,r*.02,x,y,r);glow.addColorStop(0,'#aac8db');glow.addColorStop(.32,'#536d92');glow.addColorStop(.8,'#172641');glow.addColorStop(1,'#040711');g.fillStyle=glow;g.beginPath();g.arc(x,y,r,0,7);g.fill();
-  g.save();g.translate(x,y);g.rotate(-.34);for(let i=0;i<16;i++){g.strokeStyle='rgba(158,192,227,'+(.05+i*.012)+')';g.lineWidth=1.5;g.beginPath();g.ellipse(0,0,r*1.36+i*r*.032,r*.33+i*r*.012,0,0,Math.PI);g.stroke()}g.restore();return
- }
- let sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#466b79');sky.addColorStop(.45,'#b8c9bd');sky.addColorStop(.74,'#ddc9a4');sky.addColorStop(1,'#203b32');g.fillStyle=sky;g.fillRect(0,0,w,h);
- let sun=g.createRadialGradient(w*.76,h*.28,0,w*.76,h*.28,h*.30);sun.addColorStop(0,'#fff6d3d9');sun.addColorStop(.15,'#fff0c4a1');sun.addColorStop(1,'#fff0c400');g.fillStyle=sun;g.fillRect(0,0,w,h);
- const palette=['#a5b6ad','#819c94','#5c827a','#456d60','#365a4b','#24493b','#163627'];
- for(let l=0;l<7;l++){let base=h*(.46+l*.075),a=h*(.12+l*.008),points=[];g.beginPath();g.moveTo(0,h);
-  for(let x=0;x<=w+8;x+=8){let u=x/w,y=base+a*(.53*Math.sin(u*(12+l*.8)+l*1.8)+.27*Math.sin(u*29+l*3)+.12*Math.sin(u*68+l)+.05*Math.sin(u*160+l));points.push([x,y]);g.lineTo(x,y)}
-  g.lineTo(w,h);g.closePath();g.fillStyle=palette[l];g.fill();
-  let fog=g.createLinearGradient(0,base-h*.01,0,base+h*.19);fog.addColorStop(0,'#dce1c700');fog.addColorStop(.75,'#d9dcce26');fog.addColorStop(1,'#dce1c700');g.fillStyle=fog;g.fillRect(0,base-h*.01,w,h*.20)
- }
- g.fillStyle='#18372e';for(let i=0;i<240;i++){let x=rnd()*w,y=h*(.90+rnd()*.10),s=h*(.015+rnd()*.057);g.beginPath();g.moveTo(x,y-s);g.lineTo(x-s*.17,y);g.lineTo(x+s*.17,y);g.closePath();g.fill()}
+ const hero=$('#alternate'),img={nature:'m7',space:'orbit',minimal:'m17'}[theme];
+ if(img)hero.src='art/'+img+'.webp'
 }
-let filmFilter='filmAll';
+const catalog=[
+ {"slug":"movie/157336-interstellar","year":"2014","director":"Christopher Nolan","cn":"克里斯托弗·诺兰","hk":"基斯杜化·路蘭"},
+ {"slug":"movie/13-forrest-gump","year":"1994","director":"Robert Zemeckis","cn":"罗伯特·泽米吉斯","hk":"羅拔·湛米基斯"},
+ {"slug":"movie/10376-la-leggenda-del-pianista-sull-oceano","year":"1998","director":"Giuseppe Tornatore","cn":"朱塞佩·托纳多雷","hk":"基斯比·托納多尼"},
+ {"slug":"movie/76-before-sunrise","year":"1995","director":"Richard Linklater","cn":"理查德·林克莱特","hk":"李察·連利加"},
+ {"slug":"movie/43949-flipped","year":"2010","director":"Rob Reiner"},
+ {"slug":"movie/597-titanic","year":"1997","director":"James Cameron"},
+ {"slug":"movie/424-schindler-s-list","year":"1993","director":"Steven Spielberg"},
+ {"slug":"movie/311-once-upon-a-time-in-america","year":"1984","director":"Sergio Leone"},
+ {"slug":"movie/238-the-godfather","year":"1972","director":"Francis Ford Coppola","cn":"弗朗西斯·福特·科波拉","hk":"法蘭西斯·哥普拉"},
+ {"slug":"collection/119","year":"2001 – 2003","director":"Peter Jackson","cn":"彼得·杰克逊","hk":"彼德·積遜"},
+ {"slug":"movie/27205-inception","year":"2010","director":"Christopher Nolan","cn":"克里斯托弗·诺兰","hk":"基斯杜化·路蘭"},
+ {"slug":"movie/278-the-shawshank-redemption","year":"1994","director":"Frank Darabont"},
+ {"slug":"movie/37165-the-truman-show","year":"1998","director":"Peter Weir"},
+ {"slug":"movie/129","year":"2001","director":"Hayao Miyazaki","cn":"宫崎骏","hk":"宮崎駿"},
+ {"slug":"movie/10775","year":"2002","director":"Alan Mak Siu-fai · Andrew Lau Wai-keung","cn":"麦兆辉 · 刘伟强","hk":"麥兆輝 · 劉偉強"},
+ {"slug":"movie/51533","year":"2010","director":"Jiang Wen","cn":"姜文","hk":"姜文"},
+ {"slug":"movie/62-2001-a-space-odyssey","year":"1968","director":"Stanley Kubrick"},
+ {"slug":"movie/490132-green-book","year":"2018","director":"Peter Farrelly"},
+ {"slug":"movie/843","year":"2000","director":"Wong Kar-wai","cn":"王家卫","hk":"王家衛"},
+ {"slug":"movie/354912-coco","year":"2017","director":"Lee Unkrich"},
+ {"slug":"movie/47002","year":"1995","director":"Shunji Iwai","cn":"岩井俊二","hk":"岩井俊二"},
+ {"slug":"movie/603-the-matrix","year":"1999","director":"Lana Wachowski · Lilly Wachowski"},
+ {"slug":"movie/11104","year":"1994","director":"Wong Kar-wai","cn":"王家卫","hk":"王家衛"},
+ {"slug":"movie/11216-nuovo-cinema-paradiso","year":"1988","director":"Giuseppe Tornatore","cn":"朱塞佩·托纳多雷","hk":"基斯比·托納多尼"},
+ {"slug":"movie/31439","year":"1994","director":"Zhang Yimou","cn":"张艺谋","hk":"張藝謀"},
+ {"slug":"movie/9470","year":"2004","director":"Stephen Chow","cn":"周星驰","hk":"周星馳"},
+ {"slug":"movie/842675-2","year":"2023","director":"Frant Gwo","cn":"郭帆","hk":"郭帆"},
+ {"slug":"movie/532753","year":"2018","director":"Wen Muye","cn":"文牧野","hk":"文牧野"},
+ {"slug":"movie/87827-life-of-pi","year":"2012","director":"Ang Lee","cn":"李安","hk":"李安"},
+ {"slug":"movie/510-one-flew-over-the-cuckoo-s-nest","year":"1975","director":"Miloš Forman"},
+ {"slug":"movie/637-la-vita-e-bella","year":"1997","director":"Roberto Benigni"},
+ {"slug":"movie/1402-the-pursuit-of-happyness","year":"2006","director":"Gabriele Muccino"},
+ {"slug":"movie/9475-scent-of-a-woman","year":"1992","director":"Martin Brest"},
+ {"slug":"movie/4922-the-curious-case-of-benjamin-button","year":"2008","director":"David Fincher"},
+ {"slug":"movie/872585-oppenheimer","year":"2023","director":"Christopher Nolan","cn":"克里斯托弗·诺兰","hk":"基斯杜化·路蘭"},
+ {"slug":"movie/286217-the-martian","year":"2015","director":"Ridley Scott"},
+ {"slug":"movie/372058","year":"2016","director":"Makoto Shinkai","cn":"新海诚","hk":"新海誠"},
+ {"slug":"movie/4935","year":"2004","director":"Hayao Miyazaki","cn":"宫崎骏","hk":"宮崎駿"},
+ {"slug":"movie/4291","year":"1999","director":"Takeshi Kitano","cn":"北野武","hk":"北野武"},
+ {"slug":"movie/1726-iron-man","year":"2008","director":"Jon Favreau"},
+ {"slug":"movie/24428-the-avengers","year":"2012","director":"Joss Whedon"},
+ {"slug":"movie/299534-avengers-endgame","year":"2019","director":"Anthony Russo · Joe Russo"},
+ {"slug":"movie/118340-guardians-of-the-galaxy","year":"2014","director":"James Gunn"},
+ {"slug":"movie/299536-avengers-infinity-war","year":"2018","director":"Anthony Russo · Joe Russo"},
+ {"slug":"movie/100402-captain-america-the-winter-soldier","year":"2014","director":"Joe Russo · Anthony Russo"},
+ {"slug":"movie/558-spider-man-2","year":"2004","director":"Sam Raimi"},
+ {"slug":"collection/264","year":"1985 – 1990","director":"Robert Zemeckis","cn":"罗伯特·泽米吉斯","hk":"羅拔·湛米基斯"},
+ {"slug":"movie/517814","year":"2018","director":"Nadine Labaki"},
+ {"slug":"movie/20453-3-idiots","year":"2009","director":"Rajkumar Hirani"},
+ {"slug":"movie/77338-intouchables","year":"2011","director":"Éric Toledano · Olivier Nakache"},
+ {"slug":"tv/46849","year":"2013","director":"Philipp Kadelbach"},
+ {"slug":"movie/857-saving-private-ryan","year":"1998","director":"Steven Spielberg"},
+ {"slug":"movie/423-the-pianist","year":"2002","director":"Roman Polanski"},
+ {"slug":"tv/87108-chernobyl","year":"2019","director":"Craig Mazin"}
+];
+// Film shelf. The original tri-lingual list and the artwork use the same stable indexes.
+Object.assign(text,{
+ filmsNav:['电影','電影','Cinema'],detailFilm:['查看影片','查看影片','Film details'],
+ spotlight:['银幕精选','銀幕精選','In the spotlight'],
+ previousTitle:['上一部','上一部','Previous title'],nextTitle:['下一部','下一部','Next title'],
+ filmLink:['在 TMDB 查看','在 TMDB 查看','View on TMDB'],
+ filmSearch:['搜片名、导演、年份','搜尋片名、導演、年份','Title, director, year'],
+ filmCategories:['影片分类','影片分類','Film categories'],
+ moreTitles:['更多影片','更多影片','Show more'],lessTitles:['收起片单','收起片單','Show fewer'],
+ resetFilms:['清空搜索与筛选','清除搜尋與篩選','Clear search and filters'],
+ noTitles:['没有找到匹配的影片','找不到相符的影片','No titles found'],
+ imageSource:['海报与剧照来源','海報與劇照來源','Artwork via'],
+ filmHeading:['电影收藏馆','電影收藏館','Film library'],
+ filmNote:['喜欢的电影与剧集，不分先后。','喜歡的電影與劇集，不分先後。','Films and series I love, in no particular order.'],
+ directed:['导演','導演','Directed by'],created:['主创','主創','Created by'],
+ photoCredit:['背景摄影','背景攝影','Background images'],
+ minimal:['海岸线','海岸線','Seascape'],nature:['山野','山野','Highlands'],space:['地球之夜','地球之夜','Earth at night'],
+ travelNote:['几段一直记得的风景。','幾段一直記得的風景。','A few scenes that stayed with me.']
+});
+const featureSet=[0,18,9,3,22,28,36],groups=['filmAll','filmSci','filmLife','filmHistory','filmAction','filmAnimation'];
+let featured=0,filmFilter='filmAll',limit=12,readerIndex=0,readerItems=[],matched=[];
+const filmTitle=i=>films[i][lang+1],filmAlt=i=>films[i][lang===2?1:3],pad2=v=>String(v).padStart(2,'0');
+const shelf=$('#filmList'),reader=$('#filmReader'),lookup=$('#filmQuery');
+function feature(step=0){
+ featured=(featured+step+featureSet.length)%featureSet.length;
+ const i=featureSet[featured],still=$('#still'),m=catalog[i];
+ still.classList.remove('reveal');still.onload=()=>still.classList.add('reveal');
+ still.src='film/s'+i+'.webp';
+ still.style.objectPosition=['66% 50%','58% 40%','52% 60%','50% 50%','50% 51%','62% 57%','50% 54%'][featured];
+ $('#featureTitle').textContent=filmTitle(i);$('#featureAlt').textContent=filmAlt(i);
+ $('#featureYear').textContent=m.year;$('#featureDirector').textContent=m.director;
+ $('#slideNumber').textContent=pad2(featured+1)+' / '+pad2(featureSet.length);
+}
+function filmCard(i){
+ const li=document.createElement('li'),btn=document.createElement('button'),meta=catalog[i];
+ btn.className='ticket';btn.setAttribute('aria-haspopup','dialog');
+ btn.innerHTML='<span class="poster"><img loading="lazy" decoding="async" width="332" height="498" alt=""><span class="go"><svg class="icon" aria-hidden="true"><use href="#out"/></svg></span></span><strong></strong><span class="ticketMeta"></span>';
+ const img=btn.querySelector('img');img.src='film/p'+i+'.webp';
+ btn.querySelector('strong').textContent=filmTitle(i);
+ btn.querySelector('.ticketMeta').textContent=meta.year+'　·　'+t(films[i][0]);
+ btn.onclick=()=>openFilm(i,matched);li.append(btn);return li
+}
+function showMatched(append=false){
+ const normalize=s=>s.normalize('NFKD').toLowerCase().replace(/[\s\p{P}\p{M}]/gu,'');
+ const q=normalize(lookup.value);
+ matched=films.map((f,i)=>i).filter(i=>{
+  const f=films[i],m=catalog[i];
+  return (filmFilter==='filmAll'||filmFilter===f[0])&&(!q||[...f.slice(1),m.director,m.year,m.cn||'',m.hk||''].some(v=>normalize(v).includes(q)))
+ });
+ const count=matched.length,end=Math.min(limit,count);
+ const start=append?shelf.children.length:0;
+ if(!append)shelf.replaceChildren();
+ shelf.append(...matched.slice(start,end).map(filmCard));
+ const msg=$('#matches'),more=$('#moreFilms');
+ msg.textContent=count?pad2(end)+' / '+pad2(count):t('noTitles');
+ $('#clearFilms').hidden=count>0;more.hidden=count<=12;
+ more.querySelector('span').textContent=t(end<count?'moreTitles':'lessTitles');icon('#moreFilms',end<count?'down':'up');
+ if(append&&shelf.children[start])shelf.children[start].firstElementChild.focus({preventScroll:true})
+}
 function renderFilms(){
- let groups=['filmAll','filmSci','filmLife','filmHistory','filmAction','filmAnimation'];
- $('#filmbar').replaceChildren(...groups.map(id=>{let b=document.createElement('button');b.textContent=t(id);b.setAttribute('aria-pressed',String(id===filmFilter));b.onclick=()=>{filmFilter=id;renderFilms()};return b}));
- $('#filmList').replaceChildren(...films.filter(f=>filmFilter==='filmAll'||f[0]===filmFilter).map(f=>{let li=document.createElement('li');li.textContent=f[lang+1];return li}));
+ for(const [id,key] of Object.entries({marquee:'spotlight',prevSlide:'previousTitle',nextSlide:'nextTitle',prevFilm:'previousTitle',nextFilm:'nextTitle',filmClose:'close',filmbar:'filmCategories'})){
+  $('#'+id).setAttribute('aria-label',t(key))
+ }
+ lookup.placeholder=t('filmSearch');lookup.setAttribute('aria-label',t('filmSearch'));
+ $('#filmbar').replaceChildren(...groups.map(key=>{
+  const b=document.createElement('button');b.textContent=t(key);b.setAttribute('aria-pressed',String(key===filmFilter));
+  b.onclick=()=>{filmFilter=key;limit=12;all('#filmbar button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));showMatched()};return b
+ }));
+ feature();showMatched()
 }
+function describeFilm(step=0){
+ readerIndex=(readerIndex+step+readerItems.length)%readerItems.length;
+ const i=readerItems[readerIndex],m=catalog[i];
+ $('#largePoster').src='film/p'+i+'.webp';$('#filmName').textContent=filmTitle(i);
+ $('#secondName').textContent=filmAlt(i);
+ $('#genre').textContent=t(films[i][0])+'  ·  '+m.year;
+ $('#credit').textContent=t(i===53?'created':'directed')+'  '+m.director;
+ $('#filmSource').href='https://www.themoviedb.org/'+m.slug;
+ $('#filmPosition').textContent=pad2(readerIndex+1)+' / '+pad2(readerItems.length);
+ $('#prevFilm').disabled=$('#nextFilm').disabled=readerItems.length<2;
+ reader.scrollTop=0
+}
+function openFilm(i,subset){
+ readerItems=subset;readerIndex=subset.indexOf(i);describeFilm();reader.showModal()
+}
+$('#openFeature').onclick=()=>openFilm(featureSet[featured],featureSet);
+$('#nextSlide').onclick=()=>feature(1);$('#prevSlide').onclick=()=>feature(-1);
+$('#nextFilm').onclick=()=>describeFilm(1);$('#prevFilm').onclick=()=>describeFilm(-1);
+$('#filmClose').onclick=()=>reader.close();
+reader.addEventListener('click',e=>{if(e.target===reader){const b=reader.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)reader.close()}});
+for(const [target,fn] of [[$('#marquee'),feature],[reader,describeFilm]]){
+ target.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();fn(e.key==='ArrowRight'?1:-1)}});
+ let origin;target.addEventListener('touchstart',e=>{origin=e.touches[0]},{passive:true});
+ target.addEventListener('touchend',e=>{if(!origin)return;const dx=e.changedTouches[0].clientX-origin.clientX,dy=e.changedTouches[0].clientY-origin.clientY;origin=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*2)fn(dx<0?1:-1)},{passive:true})
+}
+lookup.oninput=()=>{limit=12;showMatched()};
+$('#clearFilms').onclick=()=>{lookup.value='';filmFilter='filmAll';limit=12;renderFilms();lookup.focus()};
+$('#moreFilms').onclick=()=>{
+ if(limit<matched.length){limit+=12;showMatched(true)}
+ else{limit=12;showMatched();$('#catalogBar').scrollIntoView({block:'start'});$('#filmbar button[aria-pressed="true"]').focus({preventScroll:true})}
+};
+
 function editorialCard([name,body]){const el=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=pick(name);p.textContent=pick(body);el.append(h,p);return el}
 function renderExtras(){
  renderThemeLabels();$('#ideas').replaceChildren(...insights.map(editorialCard));$('#learnCards').replaceChildren(...learning.map(editorialCard));$('#trips').replaceChildren(...trips.map((name,i)=>editorialCard([name,tripNotes[i]])));renderFilms()
@@ -1035,7 +1454,7 @@ function renderArchitecture(n){
 }
 $('#themeSelect').onchange=e=>setTheme(e.target.value);
 $('#shuffle').onclick=()=>{const other=themes.filter(x=>x!==theme);setTheme(other[Math.floor(Math.random()*other.length)])};
-window.addEventListener('resize',()=>{if(theme!=='pixel')paintAlternative()});
+
 
 setTheme(theme,false);wordmark();translate();setClock();setInterval(setClock,1000);if(theme==='pixel')resize();watch();
 </script>
