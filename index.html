@@ -584,6 +584,45 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){#cursorLight{display:none}#tripTrack,#centerPoster img{transition:none}}
 
 
+/* A single wordmark, with navigation aligned to the text column. */
+#word{display:block}
+:root:not([data-theme=pixel]) .top .brand{display:none}
+:root:not([data-theme=pixel]) .top #nav{position:static;transform:none}
+:root:not([data-theme=pixel]) .top .tools{margin-left:auto}
+:root:not([data-theme=pixel]) #home .intro{top:49%}
+#home .actions{gap:0}
+#about #values{padding-top:0;margin-top:14px}
+#learning{display:flex;align-items:baseline;gap:24px;line-height:1.7;margin-top:25px;font-size:16px;color:var(--dim)}
+#learning strong{font-weight:550;color:var(--ink);white-space:nowrap}
+#life{margin-top:clamp(46px,6vw,86px);padding-top:clamp(46px,5.4vw,84px)}
+#chronology button{padding-top:33px;min-height:55px}
+#trips .tripSource{margin-top:14px}
+#offstage{padding-top:clamp(24px,3vw,42px)}
+#offstage .journal article{background:none;border:0;padding:12px 0 4px}
+#offstage .journal{gap:clamp(26px,6vw,88px)}
+#offstage .journal h3{font-weight:580}
+.reader-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.recordTop{align-self:start}
+.credits{color:var(--dim);font-size:12px;line-height:1.7;text-align:right;margin-top:18px}
+.credits summary{cursor:pointer;display:inline list-item;list-style-position:inside;padding-block:8px}
+.credits .photoSources{margin:16px 0 8px;gap:6px 11px;align-items:baseline}
+.credits .webPhotos{flex-basis:100%}
+.credits .rights{color:inherit}
+.credits a:hover,.credits summary:hover{color:var(--coral)}
+@media(max-width:810px),(max-aspect-ratio:4/5){
+ :root:not([data-theme=pixel]) .top #nav{position:absolute;left:0}
+ :root:not([data-theme=pixel]) .top .tools{width:100%}
+ :root:not([data-theme=pixel]) .top #menu{order:-1;margin-right:auto;justify-items:start}
+ :root:not([data-theme=pixel]) #home .intro{top:25%}
+ :root[data-theme=space] #home .intro{top:18%}
+ #life .lifeHeader{margin-bottom:27px}
+ #learning{display:grid;gap:6px;margin-top:24px}
+ #offstage .journal{gap:12px}
+ .credits{text-align:left}
+}
+@media(max-width:740px){.recordTop{justify-content:center}.recordTop #shelfTitle{font-size:16px}}
+
+
 </style>
 <noscript><style>nav,.tools,#pause,#copy,.content h2:before,#experience,#about{display:none}.grid{display:none}#projects noscript a{color:var(--coral);display:block;padding:12px 0}#home{background:linear-gradient(#181f4c,#583e82 56%,#ba6c83 75%,#0b1025)}</style></noscript>
 </head>
@@ -617,14 +656,14 @@ body:has(dialog[open]){overflow:hidden}
  <img id="alternate" alt="" fetchpriority="high"><canvas id="scene" aria-hidden="true"></canvas><div class="shade"></div>
  <header>
   <div class="wrap top">
-   <a href="#home" class="brand row" aria-label="Fitz Wu">
+   <a href="#home" class="brand row" aria-label="首页">
     <svg aria-hidden="true" viewBox="0 0 22 20" shape-rendering="crispEdges">
      <path fill="#ffae85" d="M9 0h4v3h-4zM4 5h14v2h2v9h-2v2H4v-2H2V7h2zM0 9h2v5H0zm20 0h2v5h-2z"/>
      <path fill="#fff3de" d="M10 3h2v2h-2zM4 5h13v1H4zM2 7h2v2H2zM5 18h3v2H5zm9 0h3v2h-3z"/>
      <path fill="#171941" d="M6 8h10v1h1v5H5V9h1z"/>
      <path fill="#fff9e8" d="M7 10h2v3H7zm6 0h2v3h-2z"/>
      <path fill="#bd5870" d="M4 17h14v1H4z"/>
-    </svg>Fitz Wu
+    </svg>
    </a>
    <nav id="nav"><a href="#about" data-i="about"></a><a href="#projects" data-i="projects"></a><a href="#experience" data-i="experience"></a><a href="#insights" data-i="notebook"></a><a href="#life" data-i="living"></a><a href="#contact" data-i="contact"></a></nav>
    <div class="tools row">
@@ -635,12 +674,10 @@ body:has(dialog[open]){overflow:hidden}
   </div>
  </header>
  <div class="wrap intro">
-  <div class="salute row"><span class="spark"></span><span data-i="hello">你好，我是吴珂</span></div>
-  <h1 id="name" aria-label="Fitz Wu"><span class="realname" aria-hidden="true">Fitz Wu</span><span id="word" style="display:block" aria-hidden="true">Fitz Wu</span></h1>
-  <p class="bio" data-i="bio">写代码，做 AI 应用，骑公路车。</p>
+  <h1 id="name"><span class="realname">Fitz Wu</span><span id="word" aria-hidden="true"></span></h1>
+  <p class="bio" data-i="bio">探索 AI，也探索山海与星空。</p>
   <div class="actions row">
    <a class="btn hot" href="#projects"><span data-i="explore">探索项目</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-   <a class="btn" href="https://github.com/WuKe29" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
   </div>
  </div>
  <div class="wrap bottom row">
@@ -650,7 +687,7 @@ body:has(dialog[open]){overflow:hidden}
  </div>
 </section>
 <div class="wrap">
- <section id="about" class="about content"><canvas aria-hidden="true" id="hills"></canvas><h2 data-i="about">关于我</h2><p class="story" data-i="introText"></p></section>
+ <section id="about" class="about content"><canvas aria-hidden="true" id="hills"></canvas><h2 data-i="about">关于我</h2><p class="story" data-i="introText"></p><p class="story" id="values" data-i="valuesBody"></p></section>
  <section id="projects" class="content"><h2 data-i="selected">精选项目</h2><div class="grid" id="grid"></div>
   <noscript>
    <a href="https://github.com/WuKe29/stock-agent">Stock Agent</a>
@@ -660,13 +697,11 @@ body:has(dialog[open]){overflow:hidden}
   </noscript></section>
  <section id="experience" class="content split"><h2 data-i="journey">经历与教育</h2><div id="jobs"></div></section>
  <section id="insights" class="content">
-  <h2 data-i="insight">关于 AI 的思考</h2><p data-i="ideaIntro" class="subintro"></p><div id="ideas" class="editorial"></div>
+  <h2 data-i="insight">关于 AI 的思考</h2><div id="ideas" class="editorial"></div>
  </section>
- <section id="learning" class="content"><h2 data-i="learning"></h2><p class="subintro" data-i="learningIntro"></p><div id="learnCards" class="editorial"></div></section>
- <section id="values" class="content"><h2 data-i="values"></h2><div class="journal"><article><p data-i="valuesBody"></p></article><article><h3 data-i="noteHeading"></h3><p data-i="noteBody"></p></article></div></section>
+ <aside id="learning"><strong data-i="learning"></strong><span data-i="learningIntro"></span></aside>
  <section id="life" class="content">
   <div class="lifeHeader"><h2 data-i="living"></h2>
-   <div class="lifeLinks"><a href="#trips" data-i="travelHeading"></a><a href="#films" data-i="filmHeading"></a><a href="#offstage" data-i="musicCoffee"></a></div>
   </div>
   <p class="subintro" data-i="road"></p>
   <section id="trips" aria-labelledby="tripTitle">
@@ -677,13 +712,13 @@ body:has(dialog[open]){overflow:hidden}
     <div class="tripButtons"><button class="circle" id="prevTrip"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button><button class="circle" id="nextTrip"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button></div>
    </div>
    <div id="chronology" role="group"></div>
-   <div class="tripSource"><span data-i="placePhoto"></span> <a id="placeAuthor" target="_blank" rel="noopener"></a> · <a id="placeLicense" target="_blank" rel="noopener"></a></div>
+   <div class="tripSource"><span data-i="placePhoto"></span> · <a id="placeAuthor" target="_blank" rel="noopener"></a> · <a id="placeLicense" target="_blank" rel="noopener"></a></div>
   </section>
  </section>
  <section id="films" aria-labelledby="shelfTitle">
   <div class="recordRoom">
    <div id="panorama" aria-hidden="true"></div>
-   <div class="recordTop"><h2 id="shelfTitle" data-i="filmHeading"></h2><span class="imprint">CINÉMATHÈQUE</span></div>
+   <div class="recordTop"><h2 id="shelfTitle" data-i="filmHeading"></h2></div>
    <div class="recordPanel">
     <div id="dial" role="group" tabindex="0" aria-describedby="howToSpin">
      <div class="rings" aria-hidden="true"></div><div id="scaleRing" aria-hidden="true"></div>
@@ -718,11 +753,9 @@ body:has(dialog[open]){overflow:hidden}
    <button id="clearFilms" data-i="resetFilms" hidden></button>
   </div>
   </div>
-  <div class="movieCredits"><p class="rights"><span data-i="filmNote"></span> <span data-i="imageSource"></span> <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a> · <a href="https://images.metahub.space/poster/small/tt1883092/img" target="_blank" rel="noopener">Cinemeta</a></p></div>
  </section>
 
- <section id="offstage">
-  <h3 data-i="musicCoffee" class="life-heading">音乐与咖啡</h3>
+ <section id="offstage" aria-labelledby="offstageHeading"><h2 id="offstageHeading" class="reader-only" data-i="musicCoffee"></h2>
   <div class="journal"><article><h3 data-i="musicHeading"></h3><p data-i="musicBody"></p></article><article><h3 data-i="coffeeHeading"></h3><p data-i="coffeeBody"></p></article></div>
  </section>
 </div>
@@ -730,12 +763,12 @@ body:has(dialog[open]){overflow:hidden}
 <footer class="wrap" id="contact">
  <h2 data-i="talk">聊聊你的想法</h2>
  <div class="mail"><a href="mailto:kewu2@ln.hk">kewu2@ln.hk</a><button id="copy" class="ctrl" aria-label="复制邮箱"><svg class="icon" aria-hidden="true"><use href="#double"/></svg></button><span id="status" role="status"></span></div>
- <div class="links"><span>© <span id="year">2026</span> Fitz Wu</span><a href="https://github.com/WuKe29" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a href="https://www.linkedin.com/in/wu-ke-451a01404/" target="_blank" rel="noopener">LinkedIn<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a href="#home"><span data-i="back">回到顶部</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></div>
-<div class="photoSources"><span data-i="photoCredit"></span>
+ <div class="links"><span>© <span id="year">2026</span></span><a href="https://github.com/WuKe29" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a href="https://www.linkedin.com/in/wu-ke-451a01404/" target="_blank" rel="noopener">LinkedIn<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a href="#home"><span data-i="back">回到顶部</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></div>
+<details class="credits"><summary data-i="credits"></summary><div class="photoSources"><span data-i="photoCredit"></span>
 <a href="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1500" target="_blank" rel="noopener">Unsplash 01</a>
-<a href="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1500" target="_blank" rel="noopener">02</a>
-<a href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1500" target="_blank" rel="noopener">03</a>
-<span data-i="galaxyCredit"></span><a href="https://esahubble.org/images/heic0602a/" target="_blank" rel="noopener">M101 · ESA/Hubble &amp; NASA</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><span data-i="webPhotos"></span></div>
+<a href="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1500" target="_blank" rel="noopener">Unsplash 02</a>
+<a href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1500" target="_blank" rel="noopener">Unsplash 03</a>
+<span data-i="galaxyCredit"></span><a href="https://esahubble.org/images/heic0602a/" target="_blank" rel="noopener">M101 · ESA/Hubble &amp; NASA</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><span class="webPhotos" data-i="webPhotos"></span></div><p class="rights"><span data-i="imageSource"></span> <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a> · <a href="https://images.metahub.space/poster/small/tt1883092/img" target="_blank" rel="noopener">Cinemeta</a></p></details>
 </footer>
 <dialog id="case" aria-labelledby="caseTitle">
  <button class="ctrl" id="close" autofocus aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
@@ -775,7 +808,7 @@ const text={
  title:['吴珂 Fitz Wu | AI 应用与数据分析','吳珂 Fitz Wu | AI 應用與數據分析','Fitz Wu (Ke Wu) | Applied AI and data analysis'],
  summary:['吴珂的个人主页。探索 AI 智能体、步态识别和数据分析项目，以及我在深圳和香港的学习与工作经历。','吳珂的個人主頁。探索 AI 智能體、步態識別和數據分析項目，以及我在深圳和香港的學習與工作經歷。','Fitz Wu’s projects in AI agents, gait recognition and analytics, plus work and study in Shenzhen and Hong Kong.'],
  home:['首页','首頁','Home'],projects:['项目','項目','Projects'],experience:['经历','經歷','Experience'],about:['关于我','關於我','About'],contact:['联系','聯絡','Contact'],
- hello:['你好，我是吴珂','你好，我是吳珂','Hi, I’m Ke Wu'],
+
  bio:['写代码，做 AI 应用，骑公路车。','寫程式，做 AI 應用，騎公路單車。','I build AI applications and ride road bikes.'],
  explore:['探索项目','探索項目','View projects'],place:['深圳 / 香港','深圳 / 香港','Shenzhen / Hong Kong'],
  play:['播放动画','播放動畫','Play animation'],pause:['暂停动画','暫停動畫','Pause animation'],
@@ -783,9 +816,7 @@ const text={
  menu:['打开菜单','開啟選單','Open menu'],close:['关闭','關閉','Close'],
  selected:['精选项目','精選項目','Selected projects'],source:['查看源码','查看原始碼','View repository'],
  journey:['我的经历','我的經歷','Experience'],
- after:['代码之外','程式以外','Off the clock'],
  road:['我喜欢骑公路车。骑得最远的一次，从长沙到衡阳，超过 200 公里。','我喜歡騎公路單車。最遠的一次，我從長沙踩到衡陽，全程超過 200 公里。','My longest ride took me from Changsha to Hengyang, more than 200 kilometres on a road bike.'],
- now:['平时我也用 AI 练粤语、整理学习笔记。最近在想，一个每天都用得上的个人助手，应该记住什么，又该在什么时候问我一句？','平日我也會用 AI 練習廣東話、整理學習筆記。最近我在想，一個每天都用得上的個人助理，應該記住甚麼，又該在甚麼時候先問我一句？','I also use AI to practise Cantonese and organise my notes. That’s led me to a design question for a personal assistant. What should it remember, and when should it ask me first?'],
  talk:['聊聊你的想法','聊聊你的想法','Let’s talk'],
  copy:['复制邮箱','複製電郵地址','Copy email address'],copied:['已复制','已複製','Copied'],manual:['请手动复制选中的邮箱','請手動複製所選電郵地址','Select and copy the email address'],
  back:['回到顶部','返回頂部','Back to top']
@@ -831,33 +862,57 @@ Object.assign(text,{
  themeLabel:['视觉主题','視覺主題','Visual theme'],
  nature:['山野','山野','Mountain escape'],pixel:['像素世界','像素世界','Pixel world'],minimal:['极简主义','極簡主義','Minimal'],space:['星际探索','星際探索','Deep space'],random:['随机切换','隨機切換','Shuffle theme'],
  bio:['探索 AI，也探索山海与星空。','探索 AI，也探索山海與星空。','Exploring AI, wild places and the night sky.'],
- after:['代码之外','程式以外','Beyond the keyboard'],
  road:['我喜欢公路骑行，也喜欢徒步登山。最长的一次骑行从长沙到衡阳，超过 200 公里。','我喜歡公路單車，也喜歡遠足登山。最長的一次騎行從長沙到衡陽，超過 200 公里。','I love road cycling and hiking. My longest ride took me from Changsha to Hengyang, over 200 kilometres.'],
- now:['运动、学习新知识、做一些喜欢的事。','運動、學習新知識、做一些喜歡的事。','Move, learn something new, and make time for the things I love.'],
  insight:['关于 AI 的思考','關於 AI 的思考','Thinking about AI'],
- ideaIntro:['我希望 AI 能融入真实生活，帮助人而不是只停留在演示中。这些是我正在探索的方向。','我希望 AI 能融入真實生活，幫助人而不只停留在示範中。這些是我正在探索的方向。','I want AI to be useful in everyday life. These are the questions I am exploring.'],
- outdoors:['骑行、徒步与旅行','單車、遠足與旅行','Outside & on the road'],
  travelHeading:['旅途记忆','旅途記憶','Places I remember'],
- travelNote:['这些是我印象深刻的旅途片段；摄影作品待整理。','這些是我印象深刻的旅途片段；攝影作品待整理。','Moments that stayed with me. My own photographs are still being gathered.'],
  filmHeading:['电影收藏馆','電影收藏館','The film library'],
- filmNote:['喜欢的电影与剧集，不分先后，持续更新。','喜歡的電影與劇集，不分先後，持續更新。','Films and series I love, in no particular order. An ongoing collection.'],
  filmAll:['全部','全部','All'],filmSci:['科幻与幻想','科幻與幻想','Sci-fi & fantasy'],filmLife:['人生与情感','人生與情感','Life & relationships'],filmHistory:['历史与社会','歷史與社會','History & society'],filmAction:['动作与犯罪','動作與犯罪','Action & crime'],filmAnimation:['动画','動畫','Animation'],
  musicCoffee:['音乐与咖啡','音樂與咖啡','Music & coffee'],
  musicHeading:['音乐与吉他','音樂與結他','Music & guitar'],
  musicBody:['这些年听房东的猫比较多。也喜欢不同风格的音乐和电影配乐。吉他会一些中等难度的指弹，乐理仍在摸索。','這些年聽房東的貓比較多。也喜歡不同風格的音樂和電影配樂。結他會一些中等難度的指彈，樂理仍在摸索。','I’ve listened to The Landlord’s Cat a lot over the years, alongside many genres and film scores. I play some intermediate fingerstyle guitar and am still figuring out music theory.'],
  coffeeHeading:['从咖啡豆到杯中','從咖啡豆到杯中','From bean to cup'],
  coffeeBody:['常自己磨豆，做手冲、美式和拿铁，也尝试过从生豆开始制作。喜欢果香、花香，也喜欢坚果与巧克力风味。','常自己磨豆，做手沖、美式和拿鐵，也嘗試過從生豆開始製作。喜歡果香、花香，也喜歡堅果與朱古力風味。','I grind my own beans for pour-over, Americanos and lattes, and have tried starting with green beans. Fruit, flowers, nuts and chocolate are all welcome flavours.'],
- learning:['近期学习与探索','近期學習與探索','Learning now'],learningIntro:['目前想把更多精力放在工程实践、实际产品需求和基础能力上。','目前想將更多精力放在工程實踐、實際產品需求和基礎能力上。','I’m focusing on engineering practice, real product needs and fundamentals.'],
- values:['我看重的事','我看重的事','What matters to me'],
- valuesBody:['健康、持续学习、家人与朋友，以及有意义的事业。我希望和价值观相近的人一起工作，拥有成长空间和合理的个人时间，做真正能够服务社会的产品。','健康、持續學習、家人與朋友，以及有意義的事業。我希望與價值觀相近的人一起工作，擁有成長空間和合理的個人時間，做真正能夠服務社會的產品。','Health, lifelong learning, family, friends and meaningful work. I hope to work with people who share my values, with room to grow and time to live, building products that genuinely serve society.'],
- noteHeading:['生活感悟','生活感悟','Notes on living'],
- noteBody:['希望生活里始终有运动、学习和爱好：可以走进山野，也可以安静地弹琴、冲一杯咖啡。','希望生活裏始終有運動、學習和愛好：可以走進山野，也可以安靜地彈琴、沖一杯咖啡。','I hope to always make space for movement, learning and hobbies: heading for the hills, quietly playing guitar, or making a cup of coffee.'],
+ learning:['最近在学','最近在學','Learning now'],learningIntro:['智能体插件设计、后端测试与部署。','智能體插件設計、後端測試與部署。','Agent plugin design, backend testing and deployment.'],
+ valuesBody:["我想和志同道合的人做有用的产品，也给运动、家人和朋友留足时间。","我想和志同道合的人做有用的產品，也給運動、家人和朋友留足時間。","I want to build useful products with people who share my values, with time left for exercise, family and friends."],
  architecture:['技术架构','技術架構','Architecture'],
 });
 const insights=[
- [['个人智能体','個人智能體','Personal agents'],['如何设计记忆、工具、插件和权限边界，让助手真正能在日常生活里发挥作用？','如何設計記憶、工具、插件和權限界線，讓助理真正在日常生活裏發揮作用？','How can memory, tools, plugins and permission boundaries make an assistant useful in everyday life?']],
- [['情感陪伴与效率','情感陪伴與效率','Companionship & productivity'],['关注 AI 如何帮助人学习、组织信息、建立习惯，同时保留独立思考与自主决定的空间。','關注 AI 如何幫助人學習、組織資訊、建立習慣，同時保留獨立思考與自主決定的空間。','I’m interested in AI that helps us learn, organise information and build habits while preserving independent judgement.']],
- [['科学探索与 Physical AI','科學探索與 Physical AI','Science & Physical AI'],['对天文学、机器人和真实世界中的智能都很感兴趣，希望持续探索 AI 与工程系统的结合。','對天文學、機械人及真實世界中的智能都很感興趣，希望持續探索 AI 與工程系統的結合。','Astronomy, robotics and intelligence in the physical world fascinate me. I want to keep exploring where AI meets engineering.']]
+ [
+  [
+   "个人智能体",
+   "個人智能體",
+   "Personal agents"
+  ],
+  [
+   "助手该记住什么？哪些操作必须先问我？",
+   "助手該記住甚麼？哪些操作必須先問我？",
+   "What should an assistant remember, and when should it ask first?"
+  ]
+ ],
+ [
+  [
+   "陪伴与习惯",
+   "陪伴與習慣",
+   "Habits and support"
+  ],
+  [
+   "怎样的提醒能帮人养成习惯，又不打扰生活？",
+   "怎樣的提醒能幫人養成習慣，又不打擾生活？",
+   "When does a reminder help a habit stick, and when does it get in the way?"
+  ]
+ ],
+ [
+  [
+   "科学探索",
+   "科學探索",
+   "Science"
+  ],
+  [
+   "在不适合人去的地方，机器人能替我们观察到什么？",
+   "在不適合人去的地方，機械人能替我們觀察到甚麼？",
+   "What could robots observe in places too dangerous for us to explore?"
+  ]
+ ]
 ];
 const trips=[
  ['武功山','武功山','Wugong Mountain'],['颐和园','頤和園','Summer Palace'],['香港大帽山','香港大帽山','Tai Mo Shan, Hong Kong'],['南岳衡山','南嶽衡山','Mount Heng']
@@ -867,11 +922,6 @@ const tripNotes=[
  ['冰面上，大家连成一列小火车','冰面上，大家連成一列小火車','People forming a little train on the frozen lake'],
  ['俯瞰香港与深圳','俯瞰香港與深圳','Looking out over Hong Kong and Shenzhen'],
  ['山间雾凇','山間霧凇','Rime ice in the mountains']
-];
-const learning=[
- [['Agent Harness 与插件','Agent Harness 與插件','Agent harnesses & plugins'],['理解开源架构，探索个人智能体的基座与扩展方式。','理解開源架構，探索個人智能體的基座與擴展方式。','Study open-source architectures and explore extensible foundations for personal agents.']],
- [['后端与工程实践','後端與工程實踐','Backend engineering'],['补齐 Python 工程、API、数据库、测试与部署的基础。','補齊 Python 工程、API、數據庫、測試與部署的基礎。','Strengthen Python engineering, APIs, databases, testing and deployment.']],
- [['AI 与真实需求','AI 與真實需求','AI & real needs'],['关注真实场景中的可靠性、交互体验与产品价值。','關注真實場景中的可靠性、互動體驗與產品價值。','Explore reliability, interaction design and product value in real use cases.']]
 ];
 const films=[
  ['filmSci','星际穿越','星際啟示錄','Interstellar'],
@@ -952,6 +1002,7 @@ function wordmark(){
   g.forEach((row,y)=>{for(let j=0;j<row.length;j++)if(row[j]==='1')d+='M'+(x+j)+' '+y+'h1v1h-1z'});
   x+=g[0].length+([1.5,.3,1,1.4,1.5,1.4,0][n])
  });
+ $('#name').setAttribute('aria-label',$('.realname').textContent);
  $('#word').innerHTML='<svg viewBox="0 0 '+x+' 10.4" shape-rendering="crispEdges"><path fill="#d5bce2" transform="translate(0 .38)" d="'+d+'"/><path fill="currentColor" d="'+d+'"/></svg>'
 }
 
@@ -1396,7 +1447,7 @@ function translate(){
  $('#grid').replaceChildren(...work.map(card));
  $('#jobs').replaceChildren(...historyItems.map(job));
  $('#status').textContent='';
- label('#copy','copy');label('#close','close');label('#scroll','about');controls();if(theme==='pixel')paintAbout();renderExtras()
+ label('.brand','home');label('#copy','copy');label('#close','close');label('#scroll','about');controls();if(theme==='pixel')paintAbout();renderExtras()
 }
 all('[data-lang]').forEach(el=>el.onclick=()=>{
  lang=languages.indexOf(el.dataset.lang);save('lang',languages[lang]);translate();
@@ -1511,11 +1562,9 @@ Object.assign(text,{
  noTitles:['没有找到匹配的影片','找不到相符的影片','No titles found'],
  imageSource:['海报与剧照来源','海報與劇照來源','Artwork via'],
  filmHeading:['电影收藏馆','電影收藏館','Film library'],
- filmNote:['喜欢的电影与剧集，不分先后。','喜歡的電影與劇集，不分先後。','Films and series I love, in no particular order.'],
  directed:['导演','導演','Directed by'],created:['主创','主創','Created by'],
- photoCredit:['背景摄影','背景攝影','Background images'],
+ credits:['图片来源','圖片來源','Image credits'],photoCredit:['背景摄影','背景攝影','Background images'],
  minimal:['海岸线','海岸線','Seascape'],nature:['山野','山野','Highlands'],space:['风车星系','風車星系','Pinwheel galaxy'],
- travelNote:['几段一直记得的风景。','幾段一直記得的風景。','A few scenes that stayed with me.']
 });
 const featureSet=[0,18,9,3,22,28,36],groups=['filmAll','filmSci','filmLife','filmHistory','filmAction','filmAnimation'];
 let filmFilter='filmAll',limit=12,readerIndex=0,readerItems=[],matched=[];
@@ -1525,11 +1574,11 @@ const shelf=$('#filmList'),reader=$('#filmReader'),lookup=$('#filmQuery');
 Object.assign(text,{
  space:['风车星系','風車星系','Pinwheel galaxy'],
  notebook:['随笔','隨筆','Notes'], living:['生活','生活','Life'],
- introText:['我叫吴珂，也叫 Fitz。本科学计算机科学与技术，硕士读人工智能与商业分析。我喜欢做能解决日常问题的 AI 应用，也喜欢骑公路车、爬山。','我叫吳珂，也叫 Fitz。本科讀電腦科學與技術，碩士讀人工智能與商業分析。我喜歡開發能解決日常問題的 AI 應用，也喜歡踩公路單車、行山。','I’m Ke Wu, or Fitz. I studied computer science, then artificial intelligence and business analytics. I like building AI tools for everyday problems, riding road bikes and hiking.'],
+ introText:["平时我用 AI 练粤语、整理笔记。最近在琢磨，怎样让个人助手更懂我的日常。","平時我用 AI 練廣東話、整理筆記。最近在想，怎樣讓個人助手更了解我的日常。","I use AI to practise Cantonese and organise my notes. Lately I’ve been thinking about how a personal assistant could fit into my daily routine."],
  placePhoto:['风景配图','風景配圖','Location photo'],
  prevPlace:['上一站','上一站','Previous stop'],nextPlace:['下一站','下一站','Next stop'],
  journeyControl:['按时间浏览旅途记忆','按時間瀏覽旅途記憶','Travel memories in chronological order'],
- turnHint:['拖动转盘 · 点击中央海报查看详情','拖動轉盤 · 點擊中央海報查看詳情','Drag to spin · Tap the centre poster for details'],
+ turnHint:["拖动选片","拖動選片","Drag to spin"],
  spinLabel:['电影转盘，可用方向键切换','電影轉盤，可用方向鍵切換','Film dial, use the arrow keys to turn'],
  pickMovie:['随机挑一部','隨機挑一部','Pick a random title'],searchAll:['查找影片','搜尋影片','Find a film'],closeShelf:['收起片库','收起片庫','Hide library'],
  webPhotos:['风景及星系配图已转为 WebP 并适配屏幕','風景及星系配圖已轉為 WebP 並適配螢幕','Landscape and galaxy images converted to WebP and fitted to the screen'],galaxyCredit:['星系影像','星系影像','Galaxy image'],
@@ -1565,7 +1614,7 @@ function renderTrip(){
  }
  timeline.replaceChildren(...stops.map((s,i)=>{
   const b=document.createElement('button');
-  b.innerHTML='<span class="marker"></span><span class="trackIndex">'+pad2(i+1)+'</span><span class="placeName"></span>';
+  b.innerHTML='<span class="marker"></span><span class="placeName"></span>';
   b.querySelector('.placeName').textContent=pick(trips[s.id]);b.onclick=()=>goStop(i);return b
  }));
  goStop(stopNumber)
@@ -1787,7 +1836,7 @@ $('#moreFilms').onclick=()=>{
 
 function editorialCard([name,body]){const el=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=pick(name);p.textContent=pick(body);el.append(h,p);return el}
 function renderExtras(){
- renderThemeLabels();$('#ideas').replaceChildren(...insights.map(editorialCard));$('#learnCards').replaceChildren(...learning.map(editorialCard));renderFilms()
+ renderThemeLabels();$('#ideas').replaceChildren(...insights.map(editorialCard));renderFilms()
 }
 function renderArchitecture(n){
  let h=document.createElement('h3');h.className='flow-title';h.textContent=t('architecture');let flow=document.createElement('div');flow.className='architecture';
