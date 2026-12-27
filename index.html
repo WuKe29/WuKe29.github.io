@@ -152,7 +152,77 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:380px){.brand{font-size:16px}.brand svg{width:30px}.brand{gap:6px}.btn{gap:8px}}
 @media(max-width:810px){.lang button{height:40px}#mode,#menu{min-height:40px}}
 @media(min-width:981px) and (max-width:1120px){nav:lang(en){gap:22px;left:46%}}
+@media(min-width:811px) and (max-width:1120px){nav,nav:lang(en){gap:14px;font-size:13px;left:47%}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+/* New in V2: four independent visual palettes, with an original illustrated landscape. */
+:root[data-theme=nature]{--paper:#111c19;--ink:#f0f1e8;--dim:#bdc9be;--coral:#cee3a7;--rule:#e4f1d326}
+:root[data-theme=minimal]{color-scheme:light;--paper:#f4f2eb;--ink:#202722;--dim:#53615a;--coral:#3f6752;--rule:#20272224}
+:root[data-theme=space]{--paper:#090e1d;--ink:#edf5ff;--dim:#a8bad3;--coral:#9bdcff;--rule:#bedcff26}
+#alternate{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+:root:not([data-theme=pixel]) #scene,:root:not([data-theme=pixel]) #mode,:root:not([data-theme=pixel]) #pause,:root:not([data-theme=pixel]) #hills{display:none}
+:root:not([data-theme=pixel]) #alternate{display:block}
+:root:not([data-theme=pixel]) #word{display:none!important}
+.realname{display:none}
+:root:not([data-theme=pixel]) .realname{display:block;font-size:clamp(86px,12vw,175px);font-weight:680;line-height:.9;letter-spacing:-.075em}
+:root[data-theme=nature] .realname{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.07em}
+:root[data-theme=space] .realname{font-weight:280;letter-spacing:-.065em}
+:root:not([data-theme=pixel]) .brand svg{display:none}
+:root:not([data-theme=pixel]) .spark{clip-path:none;border-radius:50%;width:9px;height:9px}
+:root:not([data-theme=pixel]) .content h2:before{box-shadow:none;border-radius:50%;width:.24em;height:.24em}
+:root:not([data-theme=pixel]) .about{background:linear-gradient(145deg,var(--rule),transparent);padding-bottom:68px;border:1px solid var(--rule)}
+:root:not([data-theme=pixel]) .about p.story{color:var(--ink)}
+:root:not([data-theme=pixel]) .btn.hot{box-shadow:none;color:#121b18}
+:root[data-theme=minimal] #home{background:var(--paper)}
+:root[data-theme=minimal] .shade{display:none}
+:root[data-theme=minimal] #home h1,:root[data-theme=minimal] .salute,:root[data-theme=minimal] .bottom,:root[data-theme=minimal] time{color:var(--ink)}
+:root[data-theme=minimal] .bio{text-shadow:none}
+:root[data-theme=minimal] .btn{background:transparent;border:1px solid var(--rule)}
+:root[data-theme=minimal] .btn.hot{background:var(--coral);color:#fff}
+:root[data-theme=minimal] .lang button{color:var(--dim)}
+:root[data-theme=minimal] .lang button[aria-pressed=true]{color:var(--ink);background:#24443113;box-shadow:none}
+:root[data-theme=minimal] .job b,:root[data-theme=minimal] .tags,:root[data-theme=minimal] .detail p{color:var(--dim)}
+:root[data-theme=minimal] dialog,:root[data-theme=minimal] nav.open{background:#f7f5ef;color:var(--ink)}
+:root[data-theme=minimal] #close{background:#f7f5ef;color:var(--ink)}
+:root[data-theme=minimal] #copy{border-color:var(--rule)}
+:root[data-theme=minimal] .art{filter:saturate(.4);border-radius:4px}
+:root[data-theme=space] .shade{background:linear-gradient(90deg,#070d1ebd,transparent 78%),linear-gradient(0deg,var(--paper),transparent 30%)}
+:root[data-theme=nature] .shade{background:linear-gradient(90deg,#091a16ce,transparent 80%),linear-gradient(0deg,var(--paper),transparent 36%)}
+.theme-controls{display:flex;align-items:center;gap:8px;z-index:3}
+#themeSelect{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:8px;max-width:170px;min-height:38px;cursor:pointer}
+#shuffle{border:1px solid var(--rule);border-radius:8px;padding-inline:8px}
+#artLabel{position:absolute;right:7.5%;bottom:83px;color:var(--dim);font-size:11px;letter-spacing:.03em}
+:root[data-theme=pixel] #artLabel,:root[data-theme=minimal] #artLabel{display:none}
+#insights,#life,#learning,#values{scroll-margin-top:20px}
+.subintro{color:var(--dim);font-size:18px;line-height:1.8;max-width:810px;margin:-20px 0 30px}
+.editorial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.editorial article,.journal article,.travel article{padding:25px;border:1px solid var(--rule);border-radius:12px;background:color-mix(in srgb,var(--paper),var(--ink) 4%)}
+.editorial h3,.journal h3{font-size:21px;line-height:1.3;margin-bottom:12px;color:var(--ink)}
+.editorial p,.journal p,.travel p{color:var(--dim);line-height:1.8;font-size:16px}
+.life-heading{font-size:clamp(24px,2.5vw,35px);margin:42px 0 18px;letter-spacing:-.04em}
+.travel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.travel article{display:flex;min-height:184px;flex-direction:column;justify-content:flex-end;overflow:hidden;position:relative;isolation:isolate}
+.travel article::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(150deg,#baac8980,transparent 55%),linear-gradient(0deg,#152524,#425c57)}
+.travel article::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#061815e0,transparent 85%)}
+.travel article:nth-child(2)::before{background:linear-gradient(145deg,#728e99,#b3b9b8)}
+.travel article:nth-child(3)::before{background:linear-gradient(145deg,#6a8b93,#203c5d)}
+.travel article:nth-child(4)::before{background:linear-gradient(145deg,#d6e3e6,#758994)}
+.travel article h3{font-size:23px;color:white;margin-bottom:5px}.travel article p{color:#e8efef}
+.travelCaption{font-size:14px;color:var(--dim);line-height:1.7;margin:0 0 18px}
+.filmbar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.filmbar button{border:1px solid var(--rule);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--dim)}
+.filmbar button[aria-pressed=true]{background:var(--coral);color:var(--paper);font-weight:650;border-color:var(--coral)}
+.film-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;list-style:none;padding:0}
+.film-list li{padding:14px 16px;background:var(--paper);font-weight:550;min-height:57px;display:flex;align-items:center;line-height:1.35}
+.journal{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#values .journal article{padding:34px}
+.flow-title{font-size:19px;margin-top:26px}
+.architecture{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:14px 0 26px;color:var(--ink)}
+.architecture span{border:1px solid var(--rule);border-radius:7px;padding:8px;font-size:13px}
+:root[data-theme=minimal] .editorial article,:root[data-theme=minimal] .journal article{background:#ffffff70;border-radius:3px}
+:root[data-theme=space] .editorial article,:root[data-theme=space] .journal article{background:#101b2e;border-color:#7299d12e}
+@media(max-width:810px){.realname{font-size:clamp(69px,16vw,115px)!important}.editorial,.journal{grid-template-columns:1fr}.film-list{grid-template-columns:repeat(2,minmax(0,1fr))}.subintro{font-size:16px;margin-top:-10px}.travel article{padding:18px;min-height:150px}.theme-controls{gap:5px}.location time{display:none}#themeSelect{max-width:118px;font-size:12px;padding:6px}#artLabel{right:6%;bottom:65px}.life-heading{margin-top:35px}:root[data-theme=minimal] #home{min-height:580px;max-height:850px}:root:not([data-theme=pixel]) .about{padding-bottom:36px}}
+@media(max-width:380px){.film-list{grid-template-columns:1fr}.travel{grid-template-columns:1fr}.location .icon{display:none}.theme-controls #pause{display:none}}
+
 </style>
 <noscript><style>nav,.tools,#pause,#copy,.content h2:before,#experience,#about{display:none}.grid{display:none}#projects noscript a{color:var(--coral);display:block;padding:12px 0}#home{background:linear-gradient(#181f4c,#583e82 56%,#ba6c83 75%,#0b1025)}</style></noscript>
 </head>
@@ -176,7 +246,7 @@ body:has(dialog[open]){overflow:hidden}
 </svg>
 <main>
 <section id="home" aria-labelledby="name">
- <canvas id="scene" aria-hidden="true"></canvas><div class="shade"></div>
+ <canvas id="alternate" aria-hidden="true"></canvas><canvas id="scene" aria-hidden="true"></canvas><div class="shade"></div>
  <header>
   <div class="wrap top">
    <a href="#home" class="brand row" aria-label="Fitz Wu">
@@ -189,7 +259,7 @@ body:has(dialog[open]){overflow:hidden}
     </svg>Fitz Wu
    </a>
    <nav id="nav">
-    <a href="#home" data-i="home">首页</a><a href="#projects" data-i="projects">项目</a><a href="#experience" data-i="experience">经历</a><a href="#about" data-i="about">关于我</a><a href="#contact" data-i="contact">联系</a>
+    <a href="#home" data-i="home">首页</a><a href="#projects" data-i="projects">项目</a><a href="#experience" data-i="experience">经历</a><a href="#insights">AI</a><a href="#about" data-i="about">关于我</a><a href="#contact" data-i="contact">联系</a>
    </nav>
    <div class="tools row">
     <div class="lang row" role="group" aria-label="语言 / 語言 / Language"><button lang="zh-CN" data-lang="zh-CN" title="简体中文" aria-label="简体中文">简</button><button lang="zh-HK" data-lang="zh-HK" title="繁體中文" aria-label="繁體中文">繁</button><button lang="en" data-lang="en" title="English" aria-label="English">EN</button></div>
@@ -200,7 +270,7 @@ body:has(dialog[open]){overflow:hidden}
  </header>
  <div class="wrap intro">
   <div class="salute row"><span class="spark"></span><span data-i="hello">你好，我是吴珂</span></div>
-  <h1 id="name" aria-label="Fitz Wu"><span id="word" style="display:block" aria-hidden="true">Fitz Wu</span></h1>
+  <h1 id="name" aria-label="Fitz Wu"><span class="realname" aria-hidden="true">Fitz Wu</span><span id="word" style="display:block" aria-hidden="true">Fitz Wu</span></h1>
   <p class="bio" data-i="bio">写代码，做 AI 应用，骑公路车。</p>
   <div class="actions row">
    <a class="btn hot" href="#projects"><span data-i="explore">探索项目</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
@@ -210,8 +280,8 @@ body:has(dialog[open]){overflow:hidden}
  <div class="wrap bottom row">
   <div class="location row"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-i="place">深圳 / 香港</span><time id="clock"></time></div>
   <a href="#projects" id="scroll" class="scroll" aria-label="项目"><svg viewBox="0 0 11 9" fill="currentColor" aria-hidden="true"><path d="M0 0h2v1h2v1h3V1h2V0h2v2H9v1H7v1H4V3H2V2H0zM0 5h2v1h2v1h3V6h2V5h2v2H9v1H7v1H4V8H2V7H0z"/></svg></a>
-  <button class="ctrl" id="pause" aria-label="暂停"><svg aria-hidden="true" class="icon"><use href="#stop"/></svg></button>
- </div>
+  <div class="theme-controls"><select id="themeSelect" aria-label="视觉主题"></select><button id="shuffle" class="ctrl" aria-label="随机主题">↻</button><button class="ctrl" id="pause" aria-label="暂停"><svg aria-hidden="true" class="icon"><use href="#stop"/></svg></button></div>
+ </div><span id="artLabel" data-i="illustration"></span>
 </section>
 <div class="wrap">
  <section id="projects" class="content"><h2 data-i="selected">精选项目</h2><div class="grid" id="grid"></div>
@@ -223,6 +293,20 @@ body:has(dialog[open]){overflow:hidden}
   </noscript></section>
  <section id="experience" class="content split"><h2 data-i="journey">经历与教育</h2><div id="jobs"></div></section>
  <section id="about" class="about content"><canvas aria-hidden="true" id="hills"></canvas><h2 data-i="after">代码之外</h2><p class="story" data-i="road"></p><p class="story" data-i="now"></p></section>
+ <section id="insights" class="content">
+  <h2 data-i="insight">关于 AI 的思考</h2><p data-i="ideaIntro" class="subintro"></p><div id="ideas" class="editorial"></div>
+ </section>
+ <section id="life" class="content">
+  <h2 data-i="outdoors">骑行、徒步与旅行</h2>
+  <p data-i="road" class="subintro"></p>
+  <h3 data-i="travelHeading" class="life-heading">旅途记忆</h3><p data-i="travelNote" class="travelCaption"></p><div id="trips" class="travel"></div>
+  <h3 data-i="filmHeading" class="life-heading" id="films">电影收藏馆</h3>
+  <p class="travelCaption" data-i="filmNote"></p><div id="filmbar" class="filmbar" role="group" aria-label="Film categories"></div><ul id="filmList" class="film-list"></ul>
+  <h3 data-i="musicCoffee" class="life-heading">音乐与咖啡</h3>
+  <div class="journal"><article><h3 data-i="musicHeading"></h3><p data-i="musicBody"></p></article><article><h3 data-i="coffeeHeading"></h3><p data-i="coffeeBody"></p></article></div>
+ </section>
+ <section id="learning" class="content"><h2 data-i="learning"></h2><p class="subintro" data-i="learningIntro"></p><div id="learnCards" class="editorial"></div></section>
+ <section id="values" class="content"><h2 data-i="values"></h2><div class="journal"><article><p data-i="valuesBody"></p></article><article><h3 data-i="noteHeading"></h3><p data-i="noteBody"></p></article></div></section>
 </div>
 </main>
 <footer class="wrap" id="contact">
@@ -298,6 +382,116 @@ const historyItems=[
  ['我和团队梳理了物流机器人运营报表的筛选条件和统计口径，写了一个 Chrome 扩展，把网页数据整理成 Excel 报表。也参与了机器人呼叫按钮盒的现场部署和测试。','我和團隊釐清物流機械人營運報表的篩選條件及統計方式，開發 Chrome 擴充功能，將網頁數據整理成 Excel 報表。我也參與了機械人呼叫按鈕盒的現場部署和測試。','I worked with the team to define filters and metrics for logistics robot reports, built a Chrome extension to turn web data into Excel reports and helped deploy and test robot call buttons on site.']],
  ['2025.09 – 2026.11',['岭南大学（香港）','嶺南大學（香港）','Lingnan University, Hong Kong'],['人工智能与商业分析理学硕士 · Distinction','人工智能與商業分析理學碩士 · Distinction','MSc in Artificial Intelligence and Business Analytics, Distinction']],
  ['2020.09 – 2024.07',['中南林业科技大学','中南林業科技大學','Central South University of Forestry and Technology'],['计算机科学与技术工学学士','計算機科學與技術工學學士','BEng in Computer Science and Technology']]
+];
+// Personal interests — each row: Simplified, Traditional, English.
+Object.assign(text,{
+ themeLabel:['视觉主题','視覺主題','Visual theme'],
+ nature:['山野','山野','Mountain escape'],pixel:['像素世界','像素世界','Pixel world'],minimal:['极简主义','極簡主義','Minimal'],space:['星际探索','星際探索','Deep space'],random:['随机切换','隨機切換','Shuffle theme'],
+ bio:['探索 AI，也探索山海与星空。','探索 AI，也探索山海與星空。','Exploring AI, wild places and the night sky.'],
+ after:['代码之外','程式以外','Beyond the keyboard'],
+ road:['我喜欢公路骑行，也喜欢徒步登山。最长的一次骑行从长沙到衡阳，超过 200 公里。','我喜歡公路單車，也喜歡遠足登山。最長的一次騎行從長沙到衡陽，超過 200 公里。','I love road cycling and hiking. My longest ride took me from Changsha to Hengyang, over 200 kilometres.'],
+ now:['运动、学习新知识、做一些喜欢的事。','運動、學習新知識、做一些喜歡的事。','Move, learn something new, and make time for the things I love.'],
+ insight:['关于 AI 的思考','關於 AI 的思考','Thinking about AI'],
+ ideaIntro:['我希望 AI 能融入真实生活，帮助人而不是只停留在演示中。这些是我正在探索的方向。','我希望 AI 能融入真實生活，幫助人而不只停留在示範中。這些是我正在探索的方向。','I want AI to be useful in everyday life. These are the questions I am exploring.'],
+ outdoors:['骑行、徒步与旅行','單車、遠足與旅行','Outside & on the road'],
+ travelHeading:['旅途记忆','旅途記憶','Places I remember'],
+ travelNote:['这些是我印象深刻的旅途片段；摄影作品待整理。','這些是我印象深刻的旅途片段；攝影作品待整理。','Moments that stayed with me. My own photographs are still being gathered.'],
+ filmHeading:['电影收藏馆','電影收藏館','The film library'],
+ filmNote:['喜欢的电影与剧集，不分先后，持续更新。','喜歡的電影與劇集，不分先後，持續更新。','Films and series I love, in no particular order. An ongoing collection.'],
+ filmAll:['全部','全部','All'],filmSci:['科幻与幻想','科幻與幻想','Sci-fi & fantasy'],filmLife:['人生与情感','人生與情感','Life & relationships'],filmHistory:['历史与社会','歷史與社會','History & society'],filmAction:['动作与犯罪','動作與犯罪','Action & crime'],filmAnimation:['动画','動畫','Animation'],
+ musicCoffee:['音乐与咖啡','音樂與咖啡','Music & coffee'],
+ musicHeading:['音乐与吉他','音樂與結他','Music & guitar'],
+ musicBody:['这些年听房东的猫比较多。也喜欢不同风格的音乐和电影配乐。吉他会一些中等难度的指弹，乐理仍在摸索。','這些年聽房東的貓比較多。也喜歡不同風格的音樂和電影配樂。結他會一些中等難度的指彈，樂理仍在摸索。','I’ve listened to The Landlord’s Cat a lot over the years, alongside many genres and film scores. I play some intermediate fingerstyle guitar and am still figuring out music theory.'],
+ coffeeHeading:['从咖啡豆到杯中','從咖啡豆到杯中','From bean to cup'],
+ coffeeBody:['常自己磨豆，做手冲、美式和拿铁，也尝试过从生豆开始制作。喜欢果香、花香，也喜欢坚果与巧克力风味。','常自己磨豆，做手沖、美式和拿鐵，也嘗試過從生豆開始製作。喜歡果香、花香，也喜歡堅果與朱古力風味。','I grind my own beans for pour-over, Americanos and lattes, and have tried starting with green beans. Fruit, flowers, nuts and chocolate are all welcome flavours.'],
+ learning:['近期学习与探索','近期學習與探索','Learning now'],learningIntro:['目前想把更多精力放在工程实践、实际产品需求和基础能力上。','目前想將更多精力放在工程實踐、實際產品需求和基礎能力上。','I’m focusing on engineering practice, real product needs and fundamentals.'],
+ values:['我看重的事','我看重的事','What matters to me'],
+ valuesBody:['健康、持续学习、家人与朋友，以及有意义的事业。我希望和价值观相近的人一起工作，拥有成长空间和合理的个人时间，做真正能够服务社会的产品。','健康、持續學習、家人與朋友，以及有意義的事業。我希望與價值觀相近的人一起工作，擁有成長空間和合理的個人時間，做真正能夠服務社會的產品。','Health, lifelong learning, family, friends and meaningful work. I hope to work with people who share my values, with room to grow and time to live, building products that genuinely serve society.'],
+ noteHeading:['生活感悟','生活感悟','Notes on living'],
+ noteBody:['希望生活里始终有运动、学习和爱好：可以走进山野，也可以安静地弹琴、冲一杯咖啡。','希望生活裏始終有運動、學習和愛好：可以走進山野，也可以安靜地彈琴、沖一杯咖啡。','I hope to always make space for movement, learning and hobbies: heading for the hills, quietly playing guitar, or making a cup of coffee.'],
+ architecture:['技术架构','技術架構','Architecture'],
+ illustration:['主题插画，非本人摄影','主題插畫，非本人攝影','Theme illustration, not my photography'],
+});
+const insights=[
+ [['个人智能体','個人智能體','Personal agents'],['如何设计记忆、工具、插件和权限边界，让助手真正能在日常生活里发挥作用？','如何設計記憶、工具、插件和權限界線，讓助理真正在日常生活裏發揮作用？','How can memory, tools, plugins and permission boundaries make an assistant useful in everyday life?']],
+ [['情感陪伴与效率','情感陪伴與效率','Companionship & productivity'],['关注 AI 如何帮助人学习、组织信息、建立习惯，同时保留独立思考与自主决定的空间。','關注 AI 如何幫助人學習、組織資訊、建立習慣，同時保留獨立思考與自主決定的空間。','I’m interested in AI that helps us learn, organise information and build habits while preserving independent judgement.']],
+ [['科学探索与 Physical AI','科學探索與 Physical AI','Science & Physical AI'],['对天文学、机器人和真实世界中的智能都很感兴趣，希望持续探索 AI 与工程系统的结合。','對天文學、機械人及真實世界中的智能都很感興趣，希望持續探索 AI 與工程系統的結合。','Astronomy, robotics and intelligence in the physical world fascinate me. I want to keep exploring where AI meets engineering.']]
+];
+const trips=[
+ ['武功山','武功山','Wugong Mountain'],['颐和园','頤和園','Summer Palace'],['香港大帽山','香港大帽山','Tai Mo Shan, Hong Kong'],['南岳衡山','南嶽衡山','Mount Heng']
+];
+const tripNotes=[
+ ['日出与云海','日出與雲海','Sunrise above a sea of clouds'],
+ ['冰面上，大家连成一列小火车','冰面上，大家連成一列小火車','People forming a little train on the frozen lake'],
+ ['俯瞰香港与深圳','俯瞰香港與深圳','Looking out over Hong Kong and Shenzhen'],
+ ['山间雾凇','山間霧凇','Rime ice in the mountains']
+];
+const learning=[
+ [['Agent Harness 与插件','Agent Harness 與插件','Agent harnesses & plugins'],['理解开源架构，探索个人智能体的基座与扩展方式。','理解開源架構，探索個人智能體的基座與擴展方式。','Study open-source architectures and explore extensible foundations for personal agents.']],
+ [['后端与工程实践','後端與工程實踐','Backend engineering'],['补齐 Python 工程、API、数据库、测试与部署的基础。','補齊 Python 工程、API、數據庫、測試與部署的基礎。','Strengthen Python engineering, APIs, databases, testing and deployment.']],
+ [['AI 与真实需求','AI 與真實需求','AI & real needs'],['关注真实场景中的可靠性、交互体验与产品价值。','關注真實場景中的可靠性、互動體驗與產品價值。','Explore reliability, interaction design and product value in real use cases.']]
+];
+const films=[
+ ['filmSci','星际穿越','星際啟示錄','Interstellar'],
+ ['filmLife','阿甘正传','阿甘正傳','Forrest Gump'],
+ ['filmLife','海上钢琴师','聲光伴我飛','The Legend of 1900'],
+ ['filmLife','爱在黎明破晓前','情留半天','Before Sunrise'],
+ ['filmLife','怦然心动','怦然心動','Flipped'],
+ ['filmHistory','泰坦尼克号','鐵達尼號','Titanic'],
+ ['filmHistory','辛德勒的名单','舒特拉的名單','Schindler’s List'],
+ ['filmAction','美国往事','義薄雲天','Once Upon a Time in America'],
+ ['filmAction','教父','教父','The Godfather'],
+ ['filmSci','指环王','魔戒','The Lord of the Rings'],
+ ['filmSci','盗梦空间','潛行凶間','Inception'],
+ ['filmLife','肖申克的救赎','月黑高飛','The Shawshank Redemption'],
+ ['filmLife','楚门的世界','真人Show','The Truman Show'],
+ ['filmAnimation','千与千寻','千與千尋','Spirited Away'],
+ ['filmAction','无间道','無間道','Infernal Affairs'],
+ ['filmAction','让子弹飞','讓子彈飛','Let the Bullets Fly'],
+ ['filmSci','2001太空漫游','2001：太空漫遊','2001: A Space Odyssey'],
+ ['filmLife','绿皮书','綠簿旅友','Green Book'],
+ ['filmLife','花样年华','花樣年華','In the Mood for Love'],
+ ['filmAnimation','寻梦环游记','玩轉極樂園','Coco'],
+ ['filmLife','情书','情書','Love Letter'],
+ ['filmSci','黑客帝国','廿二世紀殺人網絡','The Matrix'],
+ ['filmLife','重庆森林','重慶森林','Chungking Express'],
+ ['filmLife','天堂电影院','星光伴我心','Cinema Paradiso'],
+ ['filmHistory','活着','活着','To Live'],
+ ['filmAction','功夫','功夫','Kung Fu Hustle'],
+ ['filmSci','流浪地球2','流浪地球2','The Wandering Earth II'],
+ ['filmHistory','我不是药神','我不是藥神','Dying to Survive'],
+ ['filmSci','少年派的奇幻漂流','少年Pi的奇幻漂流','Life of Pi'],
+ ['filmLife','飞越疯人院','飛越瘋人院','One Flew Over the Cuckoo’s Nest'],
+ ['filmHistory','美丽人生','一個快樂的傳說','Life Is Beautiful'],
+ ['filmLife','当幸福来敲门','尋找快樂的故事','The Pursuit of Happyness'],
+ ['filmLife','闻香识女人','女人香','Scent of a Woman'],
+ ['filmLife','本杰明·巴顿奇事','奇幻逆緣','The Curious Case of Benjamin Button'],
+ ['filmHistory','奥本海默','奧本海默','Oppenheimer'],
+ ['filmSci','火星救援','火星任務','The Martian'],
+ ['filmAnimation','你的名字。','你的名字。','Your Name.'],
+ ['filmAnimation','哈尔的移动城堡','哈爾移動城堡','Howl’s Moving Castle'],
+ ['filmLife','菊次郎的夏天','菊次郎之夏','Kikujiro'],
+ ['filmAction','钢铁侠','鐵甲奇俠','Iron Man'],
+ ['filmAction','复仇者联盟','復仇者聯盟','The Avengers'],
+ ['filmAction','复仇者联盟4','復仇者聯盟4：終局之戰','Avengers: Endgame'],
+ ['filmSci','银河护卫队','銀河守護隊','Guardians of the Galaxy'],
+ ['filmAction','复仇者联盟3','復仇者聯盟3：無限之戰','Avengers: Infinity War'],
+ ['filmAction','美国队长2','美國隊長2','Captain America: The Winter Soldier'],
+ ['filmAction','蜘蛛侠2','蜘蛛俠2','Spider-Man 2'],
+ ['filmSci','回到未来三部曲','回到未來三部曲','Back to the Future trilogy'],
+ ['filmHistory','何以为家','星仔打官司','Capernaum'],
+ ['filmLife','三傻大闹宝莱坞','作死不離3兄弟','3 Idiots'],
+ ['filmLife','触不可及','閃亮人生','The Intouchables'],
+ ['filmHistory','我们的父辈','我們的父輩','Generation War'],
+ ['filmHistory','拯救大兵瑞恩','雷霆救兵','Saving Private Ryan'],
+ ['filmHistory','钢琴家','鋼琴戰曲','The Pianist'],
+ ['filmHistory','切尔诺贝利','切爾諾貝爾','Chernobyl']
+];
+const architecture=[
+ [['数据预取','數據預取','Fetch data'],['三类分析智能体','三類分析智能體','Three analyst agents'],['主管智能体汇总','主管智能體匯總','Supervisor synthesis'],['研究结果与推送','研究結果與推送','Research & notifications']],
+ [['可穿戴传感器','可穿戴感測器','Wearable sensors'],['特征与信号处理','特徵與訊號處理','Feature & signal processing'],['RF / 1D CNN','RF / 1D CNN','RF / 1D CNN'],['验证与对比','驗證與對比','Validate & compare']],
+ [['数据清理与合并','數據清理與合併','Clean & join'],['按渠道分组','按渠道分組','Group by channel'],['A/B 检验','A/B 檢驗','A/B test'],['可视化','視覺化','Visualise']],
+ [['环境状态','環境狀態','Environment state'],['Dueling DQN','Dueling DQN','Dueling DQN'],['动作与奖励','動作與獎勵','Action & reward'],['经验回放与训练','經驗回放與訓練','Replay & training']]
 ];
 
 // Draw the name as hand-set pixel letters with a warm highlight and violet depth.
@@ -593,12 +787,13 @@ function frame(t){
 }
 let elapsed=0,last=0,raf=0,visible=true;
 function tick(ms){
- if(paused||!visible||document.hidden){raf=0;last=0;return}
+ if(document.documentElement.dataset.theme!=='pixel'||paused||!visible||document.hidden){raf=0;last=0;return}
  if(ms-last>=49){elapsed+=last?Math.min((ms-last)/1000,.1):0;frame(elapsed);last=ms}
  raf=requestAnimationFrame(tick)
 }
-function start(){if(!raf&&!paused&&visible&&!document.hidden)raf=requestAnimationFrame(tick)}
+function start(){if(document.documentElement.dataset.theme==='pixel'&&!raf&&!paused&&visible&&!document.hidden)raf=requestAnimationFrame(tick)}
 function resize(){
+ if(document.documentElement.dataset.theme!=='pixel')return;
  let w=scene.clientWidth,h=scene.clientHeight;
  small=matchMedia('(max-width:810px),(max-aspect-ratio:4/5)').matches;
  const scale=Math.max(1.5,w/820,h/500);
@@ -733,7 +928,7 @@ function card(project,n){
   $('#caseArt').getContext('2d').drawImage(art,0,0);
   $('#caseBody').replaceChildren(...project.detail.map(row=>{let p=document.createElement('p');p.textContent=pick(row);return p}));
   $('#source').href='https://github.com/WuKe29/'+project.repo;
-  d.showModal();d.scrollTop=0
+  renderArchitecture(n);d.showModal();d.scrollTop=0
  };
  return button
 }
@@ -754,7 +949,7 @@ function translate(){
  $('#grid').replaceChildren(...work.map(card));
  $('#jobs').replaceChildren(...historyItems.map(job));
  $('#status').textContent='';
- label('#copy','copy');label('#close','close');label('#scroll','projects');controls();paintAbout()
+ label('#copy','copy');label('#close','close');label('#scroll','projects');controls();if(theme==='pixel')paintAbout();renderExtras()
 }
 all('[data-lang]').forEach(el=>el.onclick=()=>{
  lang=languages.indexOf(el.dataset.lang);save('lang',languages[lang]);translate();
@@ -784,7 +979,65 @@ $('#copy').onclick=async()=>{
 const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 function setClock(){if(document.hidden)return;const now=new Date();$('#clock').textContent=clock.format(now);$('#clock').dateTime=now.toISOString()}
 $('#year').textContent=new Date().getFullYear();
-wordmark();translate();setClock();setInterval(setClock,1000);resize();watch();
+const themes=['nature','pixel','minimal','space'];
+let theme=themes.includes(query.searchParams.get('theme'))?query.searchParams.get('theme'):themes[Math.floor(Math.random()*4)];
+function setTheme(next,explicit=true){
+ theme=next;document.documentElement.dataset.theme=theme;$('#themeSelect').value=theme;
+ if(explicit){const url=new URL(location.href);url.searchParams.set('theme',theme);history.replaceState(null,'',url)}
+ if(theme==='pixel'){resize();paintAbout();start()}else paintAlternative();
+}
+function renderThemeLabels(){
+ $('#themeSelect').replaceChildren(...themes.map(id=>{let o=document.createElement('option');o.value=id;o.textContent=t(id);return o}));$('#themeSelect').value=theme;
+ $('#themeSelect').setAttribute('aria-label',t('themeLabel'));label('#shuffle','random');
+}
+function paintAlternative(){
+ if(theme==='pixel')return;
+ const c=$('#alternate'),w=c.width=Math.max(1,Math.min(1600,Math.round(c.clientWidth*1.2))),h=c.height=Math.max(1,Math.min(1200,Math.round(c.clientHeight*1.2))),g=c.getContext('2d');
+ if(theme==='minimal'){
+  g.fillStyle='#f4f2eb';g.fillRect(0,0,w,h);
+  const x=w*.77,y=h*.53,r=Math.min(w,h)*.32;
+  g.strokeStyle='#dce1d4';g.lineWidth=1.2;
+  for(let i=1;i<11;i++){g.beginPath();g.ellipse(x,y,r+i*13,r*.66+i*11,-.36,0,Math.PI*2);g.stroke()}
+  g.fillStyle='#718f79';g.beginPath();g.arc(x,y,r*.22,0,Math.PI*2);g.fill();return
+ }
+ let seed=571;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ if(theme==='space'){
+  let bg=g.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#080b17');bg.addColorStop(.55,'#192039');bg.addColorStop(1,'#070e20');g.fillStyle=bg;g.fillRect(0,0,w,h);
+  for(let i=0;i<1200;i++){let x=rnd()*w,y=rnd()*h,r=rnd()>.98?1.6:.5+rnd()*.5;g.fillStyle='rgba(204,225,255,'+(.15+rnd()*.65)+')';g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+  const x=w*.76,y=h*.49,r=Math.min(w,h)*.23;
+  for(let i=0;i<7;i++){let a=g.createRadialGradient(x,y,r*.65,x,y,r*2.1);a.addColorStop(0,'#00000000');a.addColorStop(.40,'#7189e52b');a.addColorStop(.7,'#577fc811');a.addColorStop(1,'#00000000');g.fillStyle=a;g.fillRect(0,0,w,h)}
+  let glow=g.createRadialGradient(x-r*.35,y-r*.36,r*.02,x,y,r);glow.addColorStop(0,'#aac8db');glow.addColorStop(.32,'#536d92');glow.addColorStop(.8,'#172641');glow.addColorStop(1,'#040711');g.fillStyle=glow;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+  g.save();g.translate(x,y);g.rotate(-.34);for(let i=0;i<16;i++){g.strokeStyle='rgba(158,192,227,'+(.05+i*.012)+')';g.lineWidth=1.5;g.beginPath();g.ellipse(0,0,r*1.36+i*r*.032,r*.33+i*r*.012,0,0,Math.PI);g.stroke()}g.restore();return
+ }
+ let sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#466b79');sky.addColorStop(.45,'#b8c9bd');sky.addColorStop(.74,'#ddc9a4');sky.addColorStop(1,'#203b32');g.fillStyle=sky;g.fillRect(0,0,w,h);
+ let sun=g.createRadialGradient(w*.76,h*.28,0,w*.76,h*.28,h*.30);sun.addColorStop(0,'#fff6d3d9');sun.addColorStop(.15,'#fff0c4a1');sun.addColorStop(1,'#fff0c400');g.fillStyle=sun;g.fillRect(0,0,w,h);
+ const palette=['#a5b6ad','#819c94','#5c827a','#456d60','#365a4b','#24493b','#163627'];
+ for(let l=0;l<7;l++){let base=h*(.46+l*.075),a=h*(.12+l*.008),points=[];g.beginPath();g.moveTo(0,h);
+  for(let x=0;x<=w+8;x+=8){let u=x/w,y=base+a*(.53*Math.sin(u*(12+l*.8)+l*1.8)+.27*Math.sin(u*29+l*3)+.12*Math.sin(u*68+l)+.05*Math.sin(u*160+l));points.push([x,y]);g.lineTo(x,y)}
+  g.lineTo(w,h);g.closePath();g.fillStyle=palette[l];g.fill();
+  let fog=g.createLinearGradient(0,base-h*.01,0,base+h*.19);fog.addColorStop(0,'#dce1c700');fog.addColorStop(.75,'#d9dcce26');fog.addColorStop(1,'#dce1c700');g.fillStyle=fog;g.fillRect(0,base-h*.01,w,h*.20)
+ }
+ g.fillStyle='#18372e';for(let i=0;i<240;i++){let x=rnd()*w,y=h*(.90+rnd()*.10),s=h*(.015+rnd()*.057);g.beginPath();g.moveTo(x,y-s);g.lineTo(x-s*.17,y);g.lineTo(x+s*.17,y);g.closePath();g.fill()}
+}
+let filmFilter='filmAll';
+function renderFilms(){
+ let groups=['filmAll','filmSci','filmLife','filmHistory','filmAction','filmAnimation'];
+ $('#filmbar').replaceChildren(...groups.map(id=>{let b=document.createElement('button');b.textContent=t(id);b.setAttribute('aria-pressed',String(id===filmFilter));b.onclick=()=>{filmFilter=id;renderFilms()};return b}));
+ $('#filmList').replaceChildren(...films.filter(f=>filmFilter==='filmAll'||f[0]===filmFilter).map(f=>{let li=document.createElement('li');li.textContent=f[lang+1];return li}));
+}
+function editorialCard([name,body]){const el=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=pick(name);p.textContent=pick(body);el.append(h,p);return el}
+function renderExtras(){
+ renderThemeLabels();$('#ideas').replaceChildren(...insights.map(editorialCard));$('#learnCards').replaceChildren(...learning.map(editorialCard));$('#trips').replaceChildren(...trips.map((name,i)=>editorialCard([name,tripNotes[i]])));renderFilms()
+}
+function renderArchitecture(n){
+ let h=document.createElement('h3');h.className='flow-title';h.textContent=t('architecture');let flow=document.createElement('div');flow.className='architecture';
+ architecture[n].forEach((step,i)=>{if(i){let a=document.createElement('b');a.textContent='→';flow.append(a)}let s=document.createElement('span');s.textContent=pick(step);flow.append(s)});$('#caseBody').append(h,flow)
+}
+$('#themeSelect').onchange=e=>setTheme(e.target.value);
+$('#shuffle').onclick=()=>{const other=themes.filter(x=>x!==theme);setTheme(other[Math.floor(Math.random()*other.length)])};
+window.addEventListener('resize',()=>{if(theme!=='pixel')paintAlternative()});
+
+setTheme(theme,false);wordmark();translate();setClock();setInterval(setClock,1000);if(theme==='pixel')resize();watch();
 </script>
 </body>
 </html>
